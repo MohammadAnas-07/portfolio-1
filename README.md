@@ -3,7 +3,7 @@
 Personal portfolio site built to showcase my Java backend work.
 
 ## Live Demo
-https://portfolio-1-phi-beryl.vercel.app/
+https://mohammad-anas.vercel.app/
 
 ## Features
 - **Intro splash screen** — a one-second name card on load that fades away to reveal the page. Colors are hardcoded to white/black so it stays consistent regardless of the active theme.
