@@ -19,7 +19,6 @@ export const site = {
     heading: "Let's build something together.",
     line: 'Currently open to AI Engineer, Software Engineer, Backend Developer, and Full Stack Developer opportunities.',
   },
-  footerYear: 2027,
 } as const;
 
 export const nav: NavItem[] = [

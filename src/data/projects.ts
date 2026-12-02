@@ -104,13 +104,13 @@ export const projects: Project[] = [
     id: 'sql-editor',
     title: 'SQL-Editor',
     description:
-      'Web-based SQL environment with query execution, schema exploration and execution history. Plain-language questions become SQL through Gemini, with the live schema retrieved as context (RAG).',
+      'Web-based SQL environment with query execution, schema exploration, saved queries and execution history, plus AI SQL generation with Gemini.',
     stack: [
       'React + TypeScript',
       'Fastify (Node.js)',
       'PGlite (Postgres-compatible)',
       'Monaco Editor',
-      'Gemini SQL generation',
+      'AI SQL generation (Gemini)',
     ],
     links: [
       { kind: 'github', label: 'GitHub', href: 'https://github.com/MohammadAnas-07/SQL-editor' },

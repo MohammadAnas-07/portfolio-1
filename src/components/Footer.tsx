@@ -38,7 +38,7 @@ export function Footer() {
         </div>
       </div>
       <p className="mt-2xl label">
-        © {site.footerYear} {site.name}
+        © {new Date().getFullYear()} {site.name}
       </p>
     </footer>
   );

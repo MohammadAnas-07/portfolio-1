@@ -6,3 +6,4 @@ package-lock.json
 public
 src/data/github-fallback.json
 .vscode
+.impeccable

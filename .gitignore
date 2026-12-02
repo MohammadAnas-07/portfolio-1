@@ -8,3 +8,10 @@ dist
 .env.*
 !.env.example
 *.tsbuildinfo
+
+# Design reference material (local only)
+design/
+
+# Original screenshots; the site uses the WebP copies in public/assets/projects
+public/assets/EyesClose.png
+public/assets/MantleAI.png
