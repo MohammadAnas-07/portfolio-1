@@ -104,7 +104,7 @@ export const projects: Project[] = [
     id: 'sql-editor',
     title: 'SQL-Editor',
     description:
-      'Web-based SQL environment providing query execution, interactive database schema exploration, and execution history tracking.',
+      'Web-based SQL environment with query execution, schema exploration and execution history. Plain-language questions become SQL through Gemini, with the live schema retrieved as context (RAG).',
     stack: [
       'React + TypeScript',
       'Fastify (Node.js)',

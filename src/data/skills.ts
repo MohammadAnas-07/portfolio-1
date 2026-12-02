@@ -64,3 +64,19 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
 ];
+
+/** Shown as "Currently focused on". */
+export const focusAreas: string[] = [
+  'Python',
+  'LLMs',
+  'RAG',
+  'Generative AI',
+  'Agentic AI',
+  'Java',
+  'REST APIs',
+  'System Design',
+  'Docker',
+  'CI/CD',
+  'AWS',
+  'Authentication & Security',
+];
