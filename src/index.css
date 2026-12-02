@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-*: initial;
+  --color-ink: #101010;
+  --color-paper: #f4f4f4;
+  --color-white: #ffffff;
+  --color-blue: #0038ff;
+  --color-pink: #ff77cd;
+  --color-red: #f44a32;
+  --color-orange: #ff5f04;
+  --color-transparent: transparent;
+}
