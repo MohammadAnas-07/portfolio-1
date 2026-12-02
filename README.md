@@ -1,6 +1,6 @@
-# Mohammad Anas — Java Backend Developer Portfolio
+# Mohammad Anas — AI Engineer / Backend Developer Portfolio
 
-Personal portfolio site built to showcase my Java backend work.
+Personal portfolio site built to showcase my AI and backend work: LLM-powered tools, RAG, APIs and distributed systems.
 
 ## Live Demo
 https://portfolio-1-phi-beryl.vercel.app/
@@ -12,14 +12,17 @@ https://portfolio-1-phi-beryl.vercel.app/
 - **Mobile navigation** — a hamburger menu for smaller screens.
 - **Scroll reveal animations** — content fades in as you scroll, using IntersectionObserver.
 - **Active nav highlights** — the nav bar highlights whichever section you're currently viewing.
+- **Draggable skills row** — the Technologies I Use categories sit in one horizontal row you can drag with the mouse (with momentum), swipe on touch screens, or scroll with the arrow keys.
 - **Consistent project previews** — images sit in fixed 16:9 panels using `aspect-ratio` and `object-fit: contain`, so screenshots and architecture diagrams line up without cropping.
-- **No frameworks, no build step** — pure HTML5, CSS3, and vanilla JavaScript. The only external asset is the Inter font from Google Fonts.
+- **No frameworks, no build step** — pure HTML5, CSS3, and vanilla JavaScript. The only external assets are the Inter and Montserrat fonts from Google Fonts.
 - **Reduced motion support** — the splash fade and the status dot animation both respect `prefers-reduced-motion`.
 
 ## Sections
 Hero · About · Projects · Skills · Education · Contact
 
 ## Featured Projects
+- **EyesClose** — free, no-sign-up checklist that helps families in India close or claim a person's accounts after a death, with printable PDF letters generated on the device. React, TypeScript, Tailwind CSS, pdf-lib, Vercel Serverless Functions, Supabase.
+- **MantleAI** — local, open-source workspace for building software with several LLMs. Project memory and indexed code live in PostgreSQL, so you can switch models mid-conversation without re-explaining the project. Python, FastAPI, PostgreSQL + pgvector, LiteLLM, hybrid RAG code search.
 - **Saga Fulfillment Engine** — distributed order-fulfillment system across 6 microservices, using the Saga pattern for multi-step transactions with automatic rollback. Java, Spring Boot, Apache Kafka, Resilience4j, Docker.
 - **Task Flow** — full-stack collaboration platform with project management, role-based permissions, and real-time analytics.
 - **SQL-Editor** — web-based SQL environment with query execution, schema exploration, and execution history.
