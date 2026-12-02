@@ -508,14 +508,74 @@ button:focus-visible {
    SKILLS SECTION
 ========================= */
 
+/* One horizontal, draggable row of category cards (drag logic in script.js).
+   The vertical padding gives the hover lift and shadow room inside the
+   overflow box; the negative margins cancel it so the layout does not move. */
 .skills-wrapper {
-  margin-top: 4rem;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  --row-pad-x: 16px;
+  --row-pad-top: 12px;
+  --row-pad-bottom: 40px;
+  margin: calc(4rem - var(--row-pad-top)) calc(var(--row-pad-x) * -1) calc(var(--row-pad-bottom) * -1);
+  padding: var(--row-pad-top) var(--row-pad-x) var(--row-pad-bottom);
+  scroll-padding-inline: var(--row-pad-x);
+  display: flex;
+  align-items: stretch;
   gap: 2rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: auto;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.skills-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.skills-wrapper.is-scrollable {
+  cursor: grab;
+  /* Soft right-edge fade hints that more cards follow */
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+}
+
+.skills-wrapper.is-scrollable.at-end {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.skills-wrapper.is-dragging,
+.skills-wrapper.is-dragging * {
+  cursor: grabbing;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.skills-wrapper:focus-visible {
+  outline: 2px solid var(--text-active);
+  outline-offset: -2px;
+  border-radius: 24px;
+}
+
+/* Snap only on touch screens; mouse drags use momentum instead */
+@media (pointer: coarse) {
+  .skills-wrapper {
+    scroll-snap-type: x proximity;
+  }
+
+  .skill-category {
+    scroll-snap-align: start;
+  }
+}
+
+.skills-wrapper.is-dragging {
+  scroll-snap-type: none;
 }
 
 .skill-category {
+  flex: 0 0 auto;
   padding: 2rem;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -536,13 +596,26 @@ button:focus-visible {
   color: var(--text);
 }
 
+/* Chips fill two rows, then add columns, so every card is the same
+   height and sized to its content with no hollow space at the bottom */
 .skills-grid {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, auto);
+  justify-items: start;
   gap: 0.8rem;
 }
 
+/* Text-only chips (CS Fundamentals) are uneven in length, so they wrap
+   into the same two rows instead of three columns of pairs */
+.skills-grid-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  width: 27rem;
+}
+
 .skills-grid span {
+  white-space: nowrap;
   padding: 0.75rem 1rem;
   border-radius: 999px;
   border: 1px solid var(--border);
@@ -841,7 +914,7 @@ footer {
   }
 
   .skills-wrapper {
-    grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
 
   .skill-category {
