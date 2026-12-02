@@ -13,7 +13,13 @@ import { fileURLToPath } from 'node:url';
 
 const USER = 'MohammadAnas-07';
 const OUT = fileURLToPath(new URL('../src/data/github-fallback.json', import.meta.url));
-const LEVELS = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
+const LEVELS = {
+  NONE: 0,
+  FIRST_QUARTILE: 1,
+  SECOND_QUARTILE: 2,
+  THIRD_QUARTILE: 3,
+  FOURTH_QUARTILE: 4,
+};
 
 const token = process.env.GITHUB_TOKEN;
 if (!token) {
