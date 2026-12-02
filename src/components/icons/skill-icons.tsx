@@ -1,4 +1,4 @@
-// Generated from the original SVGs in public/assets. Inline so no image requests are needed.
+// Skill icons as inline SVG components (converted from the old site's SVG files), so no image requests are needed.
 import type { SVGProps } from 'react';
 
 export type IconProps = SVGProps<SVGSVGElement>;

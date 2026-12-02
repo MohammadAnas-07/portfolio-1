@@ -60,7 +60,7 @@ export function Technologies() {
         <span
           className={cn(
             'transition-opacity duration-(--duration-hover)',
-            state.atStart && 'opacity-30',
+            state.atStart && 'opacity-60',
           )}
         >
           ← Back
@@ -68,7 +68,7 @@ export function Technologies() {
         <span
           className={cn(
             'transition-opacity duration-(--duration-hover)',
-            state.atEnd && 'opacity-30',
+            state.atEnd && 'opacity-60',
           )}
         >
           More →

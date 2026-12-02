@@ -6,7 +6,7 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="on-dark mt-section scroll-mt-header bg-ink page-x py-section text-paper"
+      className="on-dark mt-section bg-ink page-x py-section text-paper"
     >
       <div className="flex flex-col items-center gap-2xl text-center">
         <h2 id="contact-heading" data-reveal className="max-w-[14ch] heading-display">

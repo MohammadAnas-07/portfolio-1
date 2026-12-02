@@ -78,7 +78,7 @@ export function GithubStats() {
                 {item ? (
                   <>
                     <dt className="order-2 label">{item.label}</dt>
-                    <dd className="order-1 heading-section tabular-nums">
+                    <dd className="order-1 pb-sm heading-section tabular-nums">
                       {item.value}
                       {'unit' in item && (
                         <span className="ml-sm align-baseline heading-sub">{item.unit}</span>

@@ -101,6 +101,8 @@ export function ContributionHeatmap({ days }: HeatmapProps) {
     const clamped = Math.max(0, Math.min(days.length - 1, next));
     setFocusIndex(clamped);
     setKeyboard(true);
+    // The keyboard takes over from a resting mouse pointer.
+    setHover(null);
     // Keep the focused week in view on narrow screens.
     const scroller = scrollRef.current;
     const firstWeekday = days[0] ? new Date(`${days[0].date}T00:00:00Z`).getUTCDay() : 0;
@@ -118,69 +120,91 @@ export function ContributionHeatmap({ days }: HeatmapProps) {
 
   return (
     <div className="flex flex-col gap-lg">
-      <div ref={scrollRef} className="-mx-lg no-scrollbar overflow-x-auto px-lg pb-xs">
-        <svg
-          role="grid"
-          aria-label="Contribution calendar for the last 12 months. Use arrow keys to move between days."
-          aria-activedescendant={focusedDay ? `day-${focusedDay.date}` : undefined}
-          tabIndex={0}
-          viewBox={`0 0 ${width} ${height}`}
-          className="h-auto w-full min-w-[46rem] overflow-visible rounded-sm"
-          onKeyDown={move}
-          onFocus={() => setKeyboard(true)}
-          onBlur={() => setKeyboard(false)}
-          onMouseLeave={() => setHover(null)}
-        >
-          <g aria-hidden="true" className="fill-ink text-[9px]">
-            {months.map((m) => (
-              <text key={`${m.x}-${m.label}`} x={m.x} y={10}>
-                {m.label}
-              </text>
-            ))}
-            {WEEKDAY_LABELS.map(([row, label]) => (
-              <text key={label} x={0} y={TOP + row * STEP + CELL - 2}>
-                {label}
-              </text>
-            ))}
-          </g>
-          {weeks.map((week, w) => (
-            <g key={w} role="row" transform={`translate(${LEFT + w * STEP} ${TOP})`}>
-              {week.map((day, d) => {
-                if (!day) return null;
-                const index = indexByDate.get(day.date) ?? 0;
-                return (
-                  <rect
-                    key={day.date}
-                    id={`day-${day.date}`}
-                    role="gridcell"
-                    aria-label={describe(day)}
-                    aria-selected={keyboard && index === focusIndex}
-                    x={0}
-                    y={d * STEP}
-                    width={CELL}
-                    height={CELL}
-                    rx={2}
-                    className={cn(levelFill[day.level], 'stroke-ink/10')}
-                    strokeWidth={0.5}
-                    onMouseEnter={() => setHover(index)}
-                  />
-                );
-              })}
+      <div ref={scrollRef} className="-mx-lg no-scrollbar overflow-x-auto px-lg pt-2xl pb-xs">
+        <div className="relative w-full min-w-[46rem]">
+          <svg
+            role="grid"
+            aria-label="Contribution calendar for the last 12 months. Use arrow keys to move between days."
+            aria-activedescendant={focusedDay ? `day-${focusedDay.date}` : undefined}
+            tabIndex={0}
+            viewBox={`0 0 ${width} ${height}`}
+            className="block h-auto w-full overflow-visible rounded-sm"
+            onKeyDown={move}
+            onFocus={() => setKeyboard(true)}
+            onBlur={() => setKeyboard(false)}
+            onMouseLeave={() => setHover(null)}
+          >
+            <g aria-hidden="true" className="fill-ink text-[9px]">
+              {months.map((m) => (
+                <text key={`${m.x}-${m.label}`} x={m.x} y={10}>
+                  {m.label}
+                </text>
+              ))}
+              {WEEKDAY_LABELS.map(([row, label]) => (
+                <text key={label} x={0} y={TOP + row * STEP + CELL - 2}>
+                  {label}
+                </text>
+              ))}
             </g>
-          ))}
-          {activePos && (
-            <rect
+            {weeks.map((week, w) => (
+              <g key={w} role="row" transform={`translate(${LEFT + w * STEP} ${TOP})`}>
+                {week.map((day, d) => {
+                  if (!day) return null;
+                  const index = indexByDate.get(day.date) ?? 0;
+                  return (
+                    <rect
+                      key={day.date}
+                      id={`day-${day.date}`}
+                      role="gridcell"
+                      aria-label={describe(day)}
+                      aria-selected={keyboard && index === focusIndex}
+                      x={0}
+                      y={d * STEP}
+                      width={CELL}
+                      height={CELL}
+                      rx={2}
+                      className={cn(levelFill[day.level], 'stroke-ink/10')}
+                      strokeWidth={0.5}
+                      onMouseEnter={() => setHover(index)}
+                    />
+                  );
+                })}
+              </g>
+            ))}
+            {activePos && (
+              <rect
+                aria-hidden="true"
+                x={activePos.x - 1.5}
+                y={activePos.y - 1.5}
+                width={CELL + 3}
+                height={CELL + 3}
+                rx={3}
+                className="pointer-events-none fill-transparent stroke-ink"
+                strokeWidth={1.5}
+              />
+            )}
+          </svg>
+          {activeDay && activePos && (
+            <div
+              data-tooltip
               aria-hidden="true"
-              x={activePos.x - 1.5}
-              y={activePos.y - 1.5}
-              width={CELL + 3}
-              height={CELL + 3}
-              rx={3}
-              className="pointer-events-none fill-transparent stroke-ink"
-              strokeWidth={1.5}
-            />
+              className={cn(
+                'pointer-events-none absolute z-10 -translate-y-full rounded-sm bg-ink px-md py-sm text-small whitespace-nowrap text-paper tabular-nums',
+                activePos.x / width < 0.15
+                  ? 'translate-x-0'
+                  : activePos.x / width > 0.85
+                    ? '-translate-x-full'
+                    : '-translate-x-1/2',
+              )}
+              style={{
+                left: `${((activePos.x + CELL / 2) / width) * 100}%`,
+                top: `calc(${(activePos.y / height) * 100}% - 0.4em)`,
+              }}
+            >
+              {describe(activeDay)}
+            </div>
           )}
-        </svg>
+        </div>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-lg text-small">

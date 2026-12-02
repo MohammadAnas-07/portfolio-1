@@ -8,7 +8,7 @@ export function Hero() {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="grid gap-xl page-x pt-xl pb-xl md:pt-2xl lg:grid-cols-[auto_minmax(0,1fr)] lg:items-end lg:gap-x-2xl"
+      className="grid gap-xl page-x pt-xl pb-xl md:pt-2xl min-[75rem]:grid-cols-[minmax(0,1fr)_minmax(17rem,24rem)] min-[75rem]:items-end min-[75rem]:gap-x-2xl"
     >
       <div className="flex flex-col gap-xl">
         <p className="flex items-center gap-sm label motion-safe:animate-pop-in">
@@ -25,7 +25,7 @@ export function Hero() {
         </h1>
       </div>
 
-      <div className="flex flex-col gap-xl lg:max-w-[30em] lg:justify-self-end">
+      <div className="grid gap-xl md:grid-cols-2 md:items-start min-[75rem]:flex min-[75rem]:max-w-[30em] min-[75rem]:flex-col min-[75rem]:justify-self-end">
         <p className="text-body">
           <strong className="font-bold">{site.name}.</strong> {site.heroDescription}
         </p>

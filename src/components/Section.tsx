@@ -14,11 +14,7 @@ interface SectionProps {
 export function Section({ id, title, intro, align = 'start', className, children }: SectionProps) {
   const headingId = `${id}-heading`;
   return (
-    <section
-      id={id}
-      aria-labelledby={headingId}
-      className={cn('scroll-mt-header page-x pt-section', className)}
-    >
+    <section id={id} aria-labelledby={headingId} className={cn('page-x pt-section', className)}>
       <header
         data-reveal
         className={cn(
