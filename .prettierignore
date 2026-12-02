@@ -1,0 +1,9 @@
+dist
+legacy
+design
+.claude
+package-lock.json
+public
+src/data/github-fallback.json
+.vscode
+.impeccable

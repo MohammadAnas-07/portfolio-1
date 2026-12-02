@@ -1,0 +1,261 @@
+@import 'tailwindcss';
+
+/*
+  Design tokens. Values come from design/design.md (measured reference) and
+  the addendum in the brief. Components use these names only.
+*/
+@theme {
+  /* Colors: the palette is closed. No other colors are allowed. */
+  --color-*: initial;
+  --color-ink: #101010;
+  --color-paper: #f4f4f4;
+  --color-white: #ffffff;
+  --color-blue: #0038ff;
+  --color-pink: #ff77cd;
+  --color-red: #f44a32;
+  --color-orange: #ff5f04;
+  --color-overlay: rgb(0 0 0 / 0.3);
+  --color-divider: rgb(255 255 255 / 0.2);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* GitHub-style greens, used only inside the heatmap's white card. */
+  --color-gh-0: #ebedf0;
+  --color-gh-1: #9be9a8;
+  --color-gh-2: #40c463;
+  --color-gh-3: #30a14e;
+  --color-gh-4: #216e39;
+
+  /* Breakpoints: reference uses max-width 991 / 767 / 479; mobile-first equivalents. */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 30rem; /* 480px */
+  --breakpoint-md: 48rem; /* 768px */
+  --breakpoint-lg: 62rem; /* 992px */
+
+  /* Type */
+  --font-*: initial;
+  --font-sans: 'Inter Tight Variable', Arial, sans-serif;
+
+  --text-*: initial;
+  --text-display: clamp(3.2rem, min(1.1rem + 8.6vw, 15svh), 9.6rem);
+  --text-display--line-height: 0.8em;
+  --text-display--letter-spacing: -0.02em;
+  --text-section: clamp(2.8rem, 1.3rem + 5.6vw, 6.4rem);
+  --text-section--line-height: 0.8em;
+  --text-section--letter-spacing: -0.02em;
+  --text-sub: 1.2rem;
+  --text-sub--line-height: 0.9em;
+  --text-body: 1rem;
+  --text-body--line-height: 1.4em;
+  --text-body--letter-spacing: -0.04em;
+  --text-small: 0.8rem;
+  --text-small--line-height: 1.3em;
+  --text-small--letter-spacing: -0.04em;
+
+  /* Spacing scale (em, like the reference). Tailwind's numeric scale is off. */
+  --spacing-*: initial;
+  --spacing-0: 0;
+  --spacing-px: 1px;
+  --spacing-xs: 0.3em;
+  --spacing-sm: 0.4em;
+  --spacing-md: 0.6em;
+  --spacing-lg: 0.8em;
+  --spacing-xl: 1.2em;
+  --spacing-2xl: 3.2em;
+  --spacing-page: var(--page-pad);
+  --spacing-button: 3rem;
+  --spacing-dot: 0.5em;
+  --spacing-header: 4rem;
+  --spacing-section: clamp(4em, 2em + 4vw, 6.4em);
+
+  /* Radius: 0.4em or a circle. */
+  --radius-*: initial;
+  --radius-sm: 0.4em;
+  --radius-full: 50%;
+  --radius-pill: 999px;
+
+  --shadow-*: initial;
+
+  /* Motion */
+  --ease-*: initial;
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-focus: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-pop: linear(
+    0 0%,
+    0.5737 7.6%,
+    0.8382 11.87%,
+    0.9463 14.19%,
+    1.0292 16.54%,
+    1.0886 18.97%,
+    1.1258 21.53%,
+    1.137 22.97%,
+    1.1424 24.48%,
+    1.1423 26.1%,
+    1.1366 27.86%,
+    1.1165 31.01%,
+    1.0507 38.62%,
+    1.0219 42.57%,
+    0.9995 46.99%,
+    0.9872 51.63%,
+    0.9842 58.77%,
+    1.0011 81.26%,
+    1 100%
+  );
+  --duration-hover: 0.45s;
+  --duration-reveal: 0.8s;
+
+  --animate-pop-in: pop-in 0.8s var(--ease-pop) both;
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(1.2em) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    /* Page padding: 2em from the reference, narrower on small phones. */
+    --page-pad: 2em;
+    @media (width < 30rem) {
+      --page-pad: 1.25em;
+    }
+  }
+
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 16px;
+    letter-spacing: -0.04em;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img,
+  svg {
+    display: block;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
+    border-radius: 0.2em;
+    transition: outline-offset var(--duration-hover) var(--ease-focus);
+  }
+
+  /* Focus ring on colored blocks flips to ink/paper so it stays visible. */
+  .on-color :focus-visible {
+    outline-color: var(--color-ink);
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-paper);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility heading-display {
+  font-size: var(--text-display);
+  font-weight: 700;
+  line-height: 0.8em;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+@utility heading-section {
+  font-size: var(--text-section);
+  font-weight: 500;
+  line-height: 0.8em;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+@utility heading-sub {
+  font-size: var(--text-sub);
+  font-weight: 700;
+  line-height: 0.9em;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+@utility label {
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.3em;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+@utility page-x {
+  padding-inline: var(--spacing-page);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Scroll reveal: content is visible by default; JS adds .reveal-armed first. */
+@layer components {
+  .reveal-armed [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    transform: translateY(1.2em);
+  }
+  .reveal-armed [data-reveal] {
+    transition:
+      opacity var(--duration-reveal) var(--ease-out-expo),
+      transform var(--duration-reveal) var(--ease-out-expo);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-armed [data-reveal]:not([data-revealed]) {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

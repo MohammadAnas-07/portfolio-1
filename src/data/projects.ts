@@ -1,0 +1,126 @@
+import type { Project } from './types';
+
+export const projects: Project[] = [
+  {
+    id: 'eyesclose',
+    title: 'EyesClose',
+    description:
+      "Free, no-sign-up web checklist that helps families in India close or claim a person's accounts after a death. A short questionnaire builds a personalised checklist, with printable PDF letters made on the device and help pages for harder cases.",
+    stack: [
+      'React + TypeScript (Vite)',
+      'Tailwind CSS v4',
+      'pdf-lib letters, made on the device',
+      'Vercel Serverless Functions',
+      'Supabase Postgres',
+    ],
+    links: [
+      { kind: 'live', label: 'Live Demo', href: 'https://eyesclose.vercel.app/' },
+      { kind: 'github', label: 'GitHub', href: 'https://github.com/MohammadAnas-07/EyesClose' },
+    ],
+    color: 'blue',
+    image: {
+      src: '/assets/projects/eyesclose.webp',
+      alt: 'EyesClose landing page with the headline and an example checklist of accounts to close, grouped into first 7 days and weeks 2 to 4',
+      width: 1200,
+      height: 750,
+    },
+  },
+  {
+    id: 'mantleai',
+    title: 'MantleAI',
+    description:
+      'Local, open-source workspace for building software with several LLMs. Project memory, decisions and indexed code live in PostgreSQL, so you can switch models mid-conversation without explaining the project again. Answers cite the code they used.',
+    stack: [
+      'Python + FastAPI',
+      'PostgreSQL + pgvector',
+      'LiteLLM model gateway',
+      'RAG: hybrid code search',
+      'React + TypeScript',
+    ],
+    links: [
+      { kind: 'live', label: 'Live Demo', href: 'https://mohammadanas-07.github.io/MantleAI/' },
+      { kind: 'github', label: 'GitHub', href: 'https://github.com/MohammadAnas-07/MantleAI' },
+    ],
+    color: 'pink',
+    image: {
+      src: '/assets/projects/mantleai.webp',
+      alt: 'MantleAI landing page: project memory in PostgreSQL feeds a context builder that switches between two models',
+      width: 1200,
+      height: 750,
+    },
+  },
+  {
+    id: 'saga',
+    title: 'Saga Fulfillment Engine',
+    description:
+      'Distributed order-fulfillment system built across 6 Java microservices, using the Saga pattern to coordinate multi-step transactions and roll back automatically on failure. An event bus drives asynchronous, event-driven communication between services; Resilience4j handles fault tolerance.',
+    stack: [
+      '6 Java microservices',
+      'Saga pattern with compensation',
+      'Event-driven architecture',
+      'Resilience4j fault tolerance',
+      'Docker Compose',
+    ],
+    links: [
+      {
+        kind: 'github',
+        label: 'GitHub',
+        href: 'https://github.com/MohammadAnas-07/saga-fulfillment-engine',
+      },
+    ],
+    color: 'orange',
+    image: {
+      src: '/assets/projects/saga.svg',
+      alt: 'Saga Fulfillment Engine architecture: order, payment, inventory and shipping services connected through an event bus that coordinates saga transactions',
+      width: 1200,
+      height: 750,
+    },
+  },
+  {
+    id: 'task-flow',
+    title: 'Task Flow',
+    description:
+      'Full-stack project management app with real-time notifications, collaborative task editing, Slack and Google Calendar sync, and AI project summaries.',
+    stack: [
+      'React + Vite',
+      'Node.js + Express',
+      'Socket.io + Yjs real-time',
+      'PostgreSQL + Prisma',
+      'JWT + Google/GitHub OAuth',
+    ],
+    links: [
+      { kind: 'live', label: 'Live Demo', href: 'https://task-flow-omega-cyan.vercel.app' },
+      { kind: 'github', label: 'GitHub', href: 'https://github.com/MohammadAnas-07/Task-Flow' },
+    ],
+    color: 'ink',
+    image: {
+      src: '/assets/projects/task-flow.webp',
+      alt: 'Task Flow dashboard preview',
+      width: 1200,
+      height: 750,
+    },
+  },
+  {
+    id: 'sql-editor',
+    title: 'SQL-Editor',
+    description:
+      'Web-based SQL environment with query execution, schema exploration, saved queries and execution history, plus AI SQL generation with Gemini.',
+    stack: [
+      'React + TypeScript',
+      'Fastify (Node.js)',
+      'PGlite (Postgres-compatible)',
+      'Monaco Editor',
+      'AI SQL generation (Gemini)',
+    ],
+    links: [
+      { kind: 'github', label: 'GitHub', href: 'https://github.com/MohammadAnas-07/SQL-editor' },
+    ],
+    color: 'red',
+    image: {
+      src: '/assets/projects/sql-editor.webp',
+      alt: 'SQL-Editor application preview',
+      width: 1200,
+      height: 750,
+    },
+  },
+];

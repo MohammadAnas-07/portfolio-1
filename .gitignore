@@ -1,2 +1,17 @@
 # Claude Code local tooling
 .claude/
+
+node_modules
+dist
+.vercel
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+
+# Design reference material (local only)
+design/
+
+# Original screenshots; the site uses the WebP copies in public/assets/projects
+public/assets/EyesClose.png
+public/assets/MantleAI.png

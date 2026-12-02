@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-labelledby="t">
+  <title id="t">Saga Fulfillment Engine architecture: order, payment, inventory and shipping services connected through an event bus that coordinates saga transactions</title>
+  <rect width="1200" height="750" fill="#F4F4F4"/>
+  <g fill="none" stroke="#101010" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M270 222V322M930 222V322M270 428V528M930 428V528"/>
+    <path d="M256 308l14 14 14-14M916 308l14 14 14-14M256 514l14 14 14-14M916 514l14 14 14-14"/>
+  </g>
+  <g font-family="Inter Tight, Arial, sans-serif" text-anchor="middle">
+    <g>
+      <rect x="110" y="102" width="320" height="120" rx="12" fill="#FFFFFF"/>
+      <text x="270" y="155" font-size="34" font-weight="700" fill="#101010">ORDER SERVICE</text>
+      <text x="270" y="193" font-size="22" font-weight="500" fill="#101010">Places and tracks orders</text>
+    </g>
+    <g>
+      <rect x="770" y="102" width="320" height="120" rx="12" fill="#FFFFFF"/>
+      <text x="930" y="155" font-size="34" font-weight="700" fill="#101010">PAYMENT SERVICE</text>
+      <text x="930" y="193" font-size="22" font-weight="500" fill="#101010">Charges and refunds</text>
+    </g>
+    <g>
+      <rect x="110" y="322" width="980" height="106" rx="12" fill="#101010"/>
+      <text x="600" y="370" font-size="36" font-weight="700" fill="#F4F4F4">EVENT BUS</text>
+      <text x="600" y="406" font-size="22" font-weight="500" fill="#F4F4F4">Coordinates saga transactions and compensating rollbacks</text>
+    </g>
+    <g>
+      <rect x="110" y="528" width="320" height="120" rx="12" fill="#FFFFFF"/>
+      <text x="270" y="581" font-size="34" font-weight="700" fill="#101010">INVENTORY</text>
+      <text x="270" y="619" font-size="22" font-weight="500" fill="#101010">Reserves and releases stock</text>
+    </g>
+    <g>
+      <rect x="770" y="528" width="320" height="120" rx="12" fill="#FFFFFF"/>
+      <text x="930" y="581" font-size="34" font-weight="700" fill="#101010">SHIPPING</text>
+      <text x="930" y="619" font-size="22" font-weight="500" fill="#101010">Schedules delivery</text>
+    </g>
+    <text x="600" y="705" font-size="22" font-weight="500" fill="#101010">Docker Compose deployment · Resilience4j fault tolerance</text>
+  </g>
+</svg>
