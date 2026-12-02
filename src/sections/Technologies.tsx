@@ -21,7 +21,7 @@ export function Technologies() {
         tabIndex={0}
         data-reveal
         className={cn(
-          '-mx-page no-scrollbar flex touch-pan-y gap-lg overflow-x-auto overscroll-x-contain px-page',
+          '-mx-page no-scrollbar flex touch-pan-x touch-pan-y gap-lg overflow-x-auto overscroll-x-contain px-page',
           state.canScroll && (state.dragging ? 'cursor-grabbing select-none' : 'cursor-grab'),
         )}
       >

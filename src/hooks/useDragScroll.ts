@@ -14,8 +14,10 @@ interface DragScrollState {
 
 /**
  * Horizontal drag-to-scroll for a row with a hidden scrollbar.
- * - Pointer events for mouse, pen and touch. The row uses touch-action: pan-y,
- *   so vertical swipes still scroll the page and horizontal ones come here.
+ * - Mouse drags are handled here with pointer events. Touch and pen use the
+ *   browser's native scrolling (touch-action: pan-x pan-y), which keeps the
+ *   platform's own momentum and is smoother than any JS emulation, especially
+ *   on iOS.
  * - Small momentum on release (off under prefers-reduced-motion).
  * - A real drag swallows the click that follows it.
  * - Arrow keys, Home and End when the row has focus.
@@ -90,6 +92,11 @@ export function useDragScroll<T extends HTMLElement>(): {
     };
 
     const onPointerDown = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') {
+        // Native touch scrolling takes over; just stop any mouse glide.
+        stopGlide();
+        return;
+      }
       if (event.button !== 0 || el.scrollWidth <= el.clientWidth) return;
       stopGlide();
       pointerId = event.pointerId;
@@ -106,12 +113,7 @@ export function useDragScroll<T extends HTMLElement>(): {
       const dx = event.clientX - startX;
       if (!moved) {
         const dy = event.clientY - startY;
-        if (Math.abs(dx) < DRAG_THRESHOLD) return;
-        // A mostly vertical touch gesture belongs to the page.
-        if (event.pointerType === 'touch' && Math.abs(dy) > Math.abs(dx)) {
-          pointerId = null;
-          return;
-        }
+        if (Math.abs(dx) < DRAG_THRESHOLD || Math.abs(dy) > Math.abs(dx)) return;
         moved = true;
         el.setPointerCapture(event.pointerId);
         setState((prev) => ({ ...prev, dragging: true }));
