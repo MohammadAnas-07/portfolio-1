@@ -243,7 +243,7 @@
 
 /* Scroll reveal: content is visible by default; JS adds .reveal-armed first. */
 @layer components {
-  .reveal-armed [data-reveal]:not(.is-revealed) {
+  .reveal-armed [data-reveal]:not([data-revealed]) {
     opacity: 0;
     transform: translateY(1.2em);
   }
@@ -253,7 +253,7 @@
       transform var(--duration-reveal) var(--ease-out-expo);
   }
   @media (prefers-reduced-motion: reduce) {
-    .reveal-armed [data-reveal]:not(.is-revealed) {
+    .reveal-armed [data-reveal]:not([data-revealed]) {
       opacity: 1;
       transform: none;
     }
