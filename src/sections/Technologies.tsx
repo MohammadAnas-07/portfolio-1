@@ -5,7 +5,9 @@ import { useDragScroll } from '@/hooks/useDragScroll';
 import { cn } from '@/lib/cn';
 
 export function Technologies() {
-  const { ref, state } = useDragScroll<HTMLDivElement>();
+  const { ref, state, scrollStep } = useDragScroll<HTMLDivElement>();
+  const stepButton =
+    'inline-flex h-button items-center gap-sm label transition-opacity duration-(--duration-hover) ease-focus disabled:cursor-default disabled:opacity-60 hover:enabled:text-blue';
   return (
     <Section
       id="skills"
@@ -56,24 +58,28 @@ export function Technologies() {
           </section>
         ))}
       </div>
-      <div className="mt-lg flex justify-between label" aria-hidden="true">
-        <span
-          className={cn(
-            'transition-opacity duration-(--duration-hover)',
-            state.atStart && 'opacity-60',
-          )}
-        >
-          ← Back
-        </span>
-        <span
-          className={cn(
-            'transition-opacity duration-(--duration-hover)',
-            state.atEnd && 'opacity-60',
-          )}
-        >
-          More →
-        </span>
-      </div>
+      {state.canScroll && (
+        <div className="mt-sm flex justify-between">
+          <button
+            type="button"
+            className={stepButton}
+            onClick={() => scrollStep(-1)}
+            disabled={state.atStart}
+            aria-label="Show previous skill categories"
+          >
+            <span aria-hidden="true">←</span> Back
+          </button>
+          <button
+            type="button"
+            className={stepButton}
+            onClick={() => scrollStep(1)}
+            disabled={state.atEnd}
+            aria-label="Show more skill categories"
+          >
+            More <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      )}
     </Section>
   );
 }

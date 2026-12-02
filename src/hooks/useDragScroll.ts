@@ -23,6 +23,8 @@ interface DragScrollState {
 export function useDragScroll<T extends HTMLElement>(): {
   ref: RefObject<T | null>;
   state: DragScrollState;
+  /** Scrolls one item (first child width + gap) back (-1) or forward (1). */
+  scrollStep: (direction: -1 | 1) => void;
 } {
   const ref = useRef<T | null>(null);
   const [state, setState] = useState<DragScrollState>({
@@ -190,5 +192,15 @@ export function useDragScroll<T extends HTMLElement>(): {
     };
   }, [updateEdges]);
 
-  return { ref, state };
+  const scrollStep = useCallback((direction: -1 | 1) => {
+    const el = ref.current;
+    if (!el) return;
+    const first = el.firstElementChild as HTMLElement | null;
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+    const step = first ? first.offsetWidth + gap : el.clientWidth * 0.8;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollBy({ left: direction * step, behavior: reduced ? 'auto' : 'smooth' });
+  }, []);
+
+  return { ref, state, scrollStep };
 }
