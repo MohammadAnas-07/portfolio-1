@@ -1,5 +1,6 @@
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
+import { MobileCta } from '@/components/MobileCta';
 import { useReveal } from '@/hooks/useReveal';
 import { About } from '@/sections/About';
 import { Contact } from '@/sections/Contact';
@@ -24,6 +25,7 @@ export function App() {
         <Contact />
       </main>
       <Footer />
+      <MobileCta />
     </>
   );
 }

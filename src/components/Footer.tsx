@@ -3,7 +3,7 @@ import { nav, site, socials } from '@/data/site';
 
 export function Footer() {
   return (
-    <footer className="on-dark bg-ink page-x pb-xl text-paper">
+    <footer className="on-dark bg-ink page-x pb-xl text-paper max-md:pb-[calc(var(--spacing-xl)+var(--spacing-button)+env(safe-area-inset-bottom))]">
       <div className="grid gap-2xl border-t border-divider pt-2xl md:grid-cols-3">
         <nav aria-label="Footer">
           <h2 className="mb-md label opacity-80">Navigate</h2>

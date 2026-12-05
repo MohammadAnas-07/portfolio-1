@@ -147,6 +147,10 @@
     -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
     scroll-padding-top: 4.5rem;
+    /* Keeps focused elements clear of the mobile CTA bar (MobileCta). */
+    @media (width < 48rem) {
+      scroll-padding-bottom: calc(var(--spacing-button) + env(safe-area-inset-bottom));
+    }
     text-size-adjust: 100%;
   }
 

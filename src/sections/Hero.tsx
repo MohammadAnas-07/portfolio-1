@@ -29,7 +29,7 @@ export function Hero() {
         <p className="text-body">
           <strong className="font-bold">{site.name}.</strong> {site.heroDescription}
         </p>
-        <div className="flex flex-wrap items-center gap-x-xl gap-y-md">
+        <div id="hero-cta" className="flex flex-wrap items-center gap-x-xl gap-y-md">
           <ActionLink href="#projects" variant="primary-blue">
             See my projects
           </ActionLink>
