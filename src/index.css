@@ -289,3 +289,46 @@
     }
   }
 }
+
+/*
+  Project stack: each card sticks under the header and the next one slides
+  over it. Only where the tallest card fits on screen (tablet and desktop at
+  700px+ tall; phones at 800px+ tall, with a compact card), and never with
+  reduced motion. Elsewhere the projects stay a normal grid.
+*/
+@custom-variant stack {
+  @media (prefers-reduced-motion: no-preference) and (width >= 48rem) and (height >= 700px),
+    (prefers-reduced-motion: no-preference) and (width < 48rem) and (height >= 800px) {
+    @slot;
+  }
+}
+
+/* A covered card holding keyboard focus comes to the front, so the focused link is never hidden. */
+@variant stack {
+  .project-stack > li:has(:focus-visible) {
+    z-index: 1;
+  }
+}
+
+/* The card being covered shrinks and dims a little. Browsers without scroll-driven animations get the plain stack. */
+@supports (animation-timeline: view()) {
+  @variant stack {
+    .project-stack {
+      view-timeline: --project-stack block;
+    }
+    .project-stack > li:not(:last-child) {
+      transform-origin: 50% 0;
+      animation: stack-cover linear both;
+      animation-timeline: --project-stack;
+      animation-range: exit-crossing calc(var(--i) / var(--n) * 100%) exit-crossing
+        calc((var(--i) + 1) / var(--n) * 100%);
+    }
+  }
+}
+
+@keyframes stack-cover {
+  to {
+    scale: 0.96;
+    filter: brightness(0.85);
+  }
+}
