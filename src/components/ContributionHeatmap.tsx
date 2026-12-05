@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import {
   formatDay,
   formatMonth,
@@ -120,8 +120,8 @@ export function ContributionHeatmap({ days }: HeatmapProps) {
 
   return (
     <div className="flex flex-col gap-lg">
-      <div ref={scrollRef} className="-mx-lg no-scrollbar overflow-x-auto px-lg pt-2xl pb-xs">
-        <div className="relative w-full min-w-[46rem]">
+      <div ref={scrollRef} className={scrollerClass}>
+        <div className={gridClass}>
           <svg
             role="grid"
             aria-label="Contribution calendar for the last 12 months. Use arrow keys to move between days."
@@ -207,18 +207,43 @@ export function ContributionHeatmap({ days }: HeatmapProps) {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-lg text-small">
-        <p aria-live="polite" className="min-h-[1.3em] tabular-nums">
-          {activeDay ? describe(activeDay) : 'Hover or focus a day to see its count.'}
-        </p>
-        <div className="flex items-center gap-sm" aria-hidden="true">
-          <span>Less</span>
-          {([0, 1, 2, 3, 4] as const).map((level) => (
-            <span key={level} className={cn('size-[0.8rem] rounded-[2px]', levelBg[level])} />
-          ))}
-          <span>More</span>
-        </div>
+      <Legend>{activeDay ? describe(activeDay) : HINT}</Legend>
+    </div>
+  );
+}
+
+const HINT = 'Hover or focus a day to see its count.';
+const scrollerClass = '-mx-lg no-scrollbar overflow-x-auto px-lg pt-2xl pb-xs';
+const gridClass = 'relative w-full min-w-[46rem]';
+
+function Legend({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-lg text-small">
+      <p aria-live="polite" className="min-h-[1.3em] tabular-nums">
+        {children}
+      </p>
+      <div className="flex items-center gap-sm" aria-hidden="true">
+        <span>Less</span>
+        {([0, 1, 2, 3, 4] as const).map((level) => (
+          <span key={level} className={cn('size-[0.8rem] rounded-[2px]', levelBg[level])} />
+        ))}
+        <span>More</span>
       </div>
+    </div>
+  );
+}
+
+/** Same box as the loaded graph (a 53-week year), so nothing moves when data arrives. */
+export function ContributionHeatmapSkeleton() {
+  return (
+    <div className="flex flex-col gap-lg" aria-hidden="true">
+      <div className={scrollerClass}>
+        <div
+          className={cn(gridClass, 'animate-pulse rounded-sm bg-gh-0')}
+          style={{ aspectRatio: `${LEFT + 53 * STEP} / ${TOP + 7 * STEP}` }}
+        />
+      </div>
+      <Legend>{HINT}</Legend>
     </div>
   );
 }
