@@ -16,7 +16,7 @@ export function Hero() {
           {site.availability}
         </p>
 
-        <h1 id="hero-heading" className="max-w-[11ch] heading-display motion-safe:animate-pop-in">
+        <h1 id="hero-heading" className="max-w-[7.21em] heading-display motion-safe:animate-pop-in">
           <span className="sr-only">{site.name}, </span>
           {first}
           <span className="text-blue"> /</span>

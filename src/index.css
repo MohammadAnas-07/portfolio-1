@@ -1,6 +1,31 @@
 @import 'tailwindcss';
 
 /*
+  Arial tuned to Inter Tight's metrics (measured from the font files) so text
+  keeps its size and line breaks while the webfont loads with font-display: swap.
+  Regular size-adjust sits between the uppercase (92.5%) and lowercase (97.4%)
+  width ratios; 93.5% keeps the hero identical at every breakpoint.
+*/
+@font-face {
+  font-family: 'Inter Tight Fallback';
+  src: local('Arial');
+  font-weight: 100 600;
+  size-adjust: 93.5%;
+  ascent-override: 103.6%;
+  descent-override: 25.81%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Tight Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 601 900;
+  size-adjust: 94.6%;
+  ascent-override: 102.4%;
+  descent-override: 25.5%;
+  line-gap-override: 0%;
+}
+
+/*
   Design tokens. Values come from design/design.md (measured reference) and
   the addendum in the brief. Components use these names only.
 */
@@ -34,7 +59,7 @@
 
   /* Type */
   --font-*: initial;
-  --font-sans: 'Inter Tight Variable', Arial, sans-serif;
+  --font-sans: 'Inter Tight Variable', 'Inter Tight Fallback', Arial, sans-serif;
 
   --text-*: initial;
   --text-display: clamp(3.2rem, min(1.1rem + 8.6vw, 15svh), 9.6rem);

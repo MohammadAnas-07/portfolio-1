@@ -10,7 +10,7 @@ export function Contact() {
       className="on-dark mt-section bg-ink page-x py-section text-paper"
     >
       <div className="flex flex-col items-center gap-2xl text-center">
-        <h2 id="contact-heading" data-reveal className="max-w-[14ch] heading-display">
+        <h2 id="contact-heading" data-reveal className="max-w-[9.17em] heading-display">
           {site.contact.heading}
         </h2>
         <p data-reveal className="max-w-[32em] text-body">
