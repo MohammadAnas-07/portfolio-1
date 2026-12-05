@@ -158,7 +158,10 @@ export function Header() {
           </ul>
         </nav>
         <div className="flex flex-wrap gap-xl page-x pb-2xl">
-          <a href={`mailto:${site.email}`} className="label underline-offset-4 hover:underline">
+          <a
+            href={`mailto:${site.email}`}
+            className="label normal-case underline-offset-4 hover:underline"
+          >
             {site.email}
           </a>
           <a href={site.resume} className="label underline-offset-4 hover:underline">

@@ -17,7 +17,9 @@ export function Footer() {
         </nav>
         <div className="flex flex-col items-start">
           <h2 className="mb-md label opacity-80">Contact</h2>
-          <ActionLink href={`mailto:${site.email}`}>{site.email}</ActionLink>
+          <ActionLink href={`mailto:${site.email}`} className="normal-case">
+            {site.email}
+          </ActionLink>
           <ActionLink href={site.resume} target="_blank" rel="noopener">
             Resume (PDF)
           </ActionLink>

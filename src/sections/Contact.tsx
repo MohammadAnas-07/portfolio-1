@@ -1,5 +1,6 @@
 import { ActionLink } from '@/components/ActionLink';
 import { site, socials } from '@/data/site';
+import { cn } from '@/lib/cn';
 
 export function Contact() {
   return (
@@ -23,7 +24,11 @@ export function Contact() {
         <ul data-reveal className="flex flex-wrap justify-center gap-x-xl gap-y-sm">
           {socials.map((social) => (
             <li key={social.label}>
-              <ActionLink href={social.href} external={!social.href.startsWith('mailto:')}>
+              <ActionLink
+                href={social.href}
+                external={!social.href.startsWith('mailto:')}
+                className={cn(social.label === 'Email' && 'normal-case')}
+              >
                 {social.label === 'Email' ? site.email : social.label}
               </ActionLink>
             </li>
