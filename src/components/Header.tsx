@@ -29,16 +29,19 @@ export function Header() {
         return;
       }
       if (event.key !== 'Tab' || !panel || !toggle) return;
+      // Move focus ourselves: Safari skips links on Tab by default, so the
+      // browser's own tab order would leave the open menu.
+      event.preventDefault();
       const focusables = [toggle, ...panel.querySelectorAll<HTMLElement>('a')];
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last?.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first?.focus();
-      }
+      const count = focusables.length;
+      const index = focusables.indexOf(document.activeElement as HTMLElement);
+      const next =
+        index === -1
+          ? event.shiftKey
+            ? count - 1
+            : 0
+          : (index + (event.shiftKey ? -1 : 1) + count) % count;
+      focusables[next]?.focus();
     };
     const onResize = () => {
       if (window.matchMedia('(min-width: 62rem)').matches) setOpen(false);
