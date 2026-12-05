@@ -49,7 +49,10 @@ export function ProjectCard({ project, index, featured = false }: ProjectCardPro
       </div>
 
       <div className="flex items-baseline justify-between gap-lg border-b border-current/25 pb-md">
-        <h3 id={headingId} className={cn('heading-sub', featured && 'lg:text-[1.6rem]')}>
+        <h3
+          id={headingId}
+          className={cn('heading-sub', featured && 'lg:text-[1.6rem] stack:lg:text-sub')}
+        >
           {project.title}
         </h3>
         <span className="label tabular-nums" aria-hidden="true">
