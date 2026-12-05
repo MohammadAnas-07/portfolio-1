@@ -40,7 +40,8 @@
   --text-display: clamp(3.2rem, min(1.1rem + 8.6vw, 15svh), 9.6rem);
   --text-display--line-height: 0.8em;
   --text-display--letter-spacing: -0.02em;
-  --text-section: clamp(2.8rem, 1.3rem + 5.6vw, 6.4rem);
+  /* The 11.2vw cap keeps the longest word ("CERTIFICATIONS") inside 320px screens. */
+  --text-section: clamp(2.2rem, min(1.3rem + 5.6vw, 11.2vw), 6.4rem);
   --text-section--line-height: 0.8em;
   --text-section--letter-spacing: -0.02em;
   --text-sub: 1.2rem;
