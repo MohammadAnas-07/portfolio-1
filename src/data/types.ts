@@ -14,6 +14,8 @@ export interface Project {
   id: string;
   title: string;
   description: string;
+  /** Three short facts from the project's README or live site, not repeating the description or stack. */
+  highlights: readonly [string, string, string];
   stack: readonly [string, string, string, string, string];
   links: ProjectLink[];
   color: BlockColor;
