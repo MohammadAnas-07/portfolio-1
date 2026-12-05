@@ -6,6 +6,11 @@ export const projects: Project[] = [
     title: 'EyesClose',
     description:
       "Free, no-sign-up web checklist that helps families in India close or claim a person's accounts after a death. A short questionnaire builds a personalised checklist, with printable PDF letters made on the device and help pages for harder cases.",
+    highlights: [
+      '33 possible steps, filtered by your answers',
+      'Three PDF letter templates, including bank and Vi',
+      'Source and check date tracked per step',
+    ],
     stack: [
       'React + TypeScript (Vite)',
       'Tailwind CSS v4',
@@ -30,6 +35,11 @@ export const projects: Project[] = [
     title: 'MantleAI',
     description:
       'Local, open-source workspace for building software with several LLMs. Project memory, decisions and indexed code live in PostgreSQL, so you can switch models mid-conversation without explaining the project again. Answers cite the code they used.',
+    highlights: [
+      'The old model is never called during a switch',
+      'Five-stage workflow with human approval gates',
+      'Provider keys encrypted and checked by a test call',
+    ],
     stack: [
       'Python + FastAPI',
       'PostgreSQL + pgvector',
@@ -54,6 +64,11 @@ export const projects: Project[] = [
     title: 'Saga Fulfillment Engine',
     description:
       'Distributed order-fulfillment system built across 6 Java microservices, using the Saga pattern to coordinate multi-step transactions and roll back automatically on failure. An event bus drives asynchronous, event-driven communication between services; Resilience4j handles fault tolerance.',
+    highlights: [
+      'Each service owns its own Postgres database',
+      'Scheduler compensates sagas that stall past their deadline',
+      'Redis lock tested against 16 racing threads',
+    ],
     stack: [
       '6 Java microservices',
       'Saga pattern with compensation',
@@ -81,6 +96,11 @@ export const projects: Project[] = [
     title: 'Task Flow',
     description:
       'Full-stack project management app with real-time notifications, collaborative task editing, Slack and Google Calendar sync, and AI project summaries.',
+    highlights: [
+      'Live presence shows who is editing a task',
+      'Membership checked on every route and socket room',
+      'Login limited to 10 attempts per 15 minutes',
+    ],
     stack: [
       'React + Vite',
       'Node.js + Express',
@@ -105,6 +125,11 @@ export const projects: Project[] = [
     title: 'SQL-Editor',
     description:
       'Web-based SQL environment with query execution, schema exploration, saved queries and execution history, plus AI SQL generation with Gemini.',
+    highlights: [
+      'Run only the highlighted part of a script',
+      'Share a saved query as a read-only link',
+      'Built-in terminal and Git, scoped to the workspace',
+    ],
     stack: [
       'React + TypeScript',
       'Fastify (Node.js)',

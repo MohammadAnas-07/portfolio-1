@@ -55,7 +55,7 @@ export function ActionLink({
       {external && (
         <ArrowIcon
           direction="up-right"
-          className="transition-transform duration-(--duration-hover) ease-out-expo group-hover/link:translate-x-xs group-hover/link:-translate-y-xs"
+          className="transition-transform duration-(--duration-hover) ease-out-expo motion-safe:group-hover/link:translate-x-xs motion-safe:group-hover/link:-translate-y-xs"
         />
       )}
       {external && <span className="sr-only"> (opens in a new tab)</span>}
