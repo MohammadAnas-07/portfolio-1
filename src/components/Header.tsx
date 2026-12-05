@@ -63,7 +63,7 @@ export function Header() {
       <div className="flex h-header items-center justify-between gap-xl page-x">
         <a
           href="#top"
-          className="relative z-50 heading-sub whitespace-nowrap transition-colors duration-(--duration-hover) ease-focus hover:text-blue"
+          className="relative z-50 flex items-center self-stretch heading-sub whitespace-nowrap transition-colors duration-(--duration-hover) ease-focus hover:text-blue"
           onClick={() => setOpen(false)}
         >
           {site.name}
@@ -78,7 +78,7 @@ export function Header() {
                   <a
                     href={item.href}
                     aria-current={isActive ? 'true' : undefined}
-                    className="group/nav relative inline-flex items-center gap-sm py-sm label"
+                    className="group/nav relative inline-flex min-h-[2.75rem] items-center gap-sm label"
                   >
                     <span
                       aria-hidden="true"
