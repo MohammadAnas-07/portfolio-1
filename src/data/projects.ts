@@ -95,7 +95,7 @@ export const projects: Project[] = [
     color: 'ink',
     image: {
       src: '/assets/projects/task-flow.webp',
-      alt: 'Task Flow dashboard preview',
+      alt: 'Task Flow dashboard: task counters for to do, in progress and done, overdue and recent activity panels, and a sidebar with projects, an AI meeting assistant and analytics',
       width: 1200,
       height: 750,
     },
@@ -118,7 +118,7 @@ export const projects: Project[] = [
     color: 'red',
     image: {
       src: '/assets/projects/sql-editor.webp',
-      alt: 'SQL-Editor application preview',
+      alt: 'SQL-Editor query screen: a PostgreSQL script that creates and fills an employee table, with the five result rows below it',
       width: 1200,
       height: 750,
     },

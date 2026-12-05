@@ -29,16 +29,19 @@ export function Header() {
         return;
       }
       if (event.key !== 'Tab' || !panel || !toggle) return;
+      // Move focus ourselves: Safari skips links on Tab by default, so the
+      // browser's own tab order would leave the open menu.
+      event.preventDefault();
       const focusables = [toggle, ...panel.querySelectorAll<HTMLElement>('a')];
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last?.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first?.focus();
-      }
+      const count = focusables.length;
+      const index = focusables.indexOf(document.activeElement as HTMLElement);
+      const next =
+        index === -1
+          ? event.shiftKey
+            ? count - 1
+            : 0
+          : (index + (event.shiftKey ? -1 : 1) + count) % count;
+      focusables[next]?.focus();
     };
     const onResize = () => {
       if (window.matchMedia('(min-width: 62rem)').matches) setOpen(false);
@@ -63,7 +66,7 @@ export function Header() {
       <div className="flex h-header items-center justify-between gap-xl page-x">
         <a
           href="#top"
-          className="relative z-50 heading-sub whitespace-nowrap transition-colors duration-(--duration-hover) ease-focus hover:text-blue"
+          className="relative z-50 flex items-center self-stretch heading-sub whitespace-nowrap transition-colors duration-(--duration-hover) ease-focus hover:text-blue"
           onClick={() => setOpen(false)}
         >
           {site.name}
@@ -78,7 +81,7 @@ export function Header() {
                   <a
                     href={item.href}
                     aria-current={isActive ? 'true' : undefined}
-                    className="group/nav relative inline-flex items-center gap-sm py-sm label"
+                    className="group/nav relative inline-flex min-h-[2.75rem] items-center gap-sm label"
                   >
                     <span
                       aria-hidden="true"
@@ -158,7 +161,10 @@ export function Header() {
           </ul>
         </nav>
         <div className="flex flex-wrap gap-xl page-x pb-2xl">
-          <a href={`mailto:${site.email}`} className="label underline-offset-4 hover:underline">
+          <a
+            href={`mailto:${site.email}`}
+            className="label normal-case underline-offset-4 hover:underline"
+          >
             {site.email}
           </a>
           <a href={site.resume} className="label underline-offset-4 hover:underline">

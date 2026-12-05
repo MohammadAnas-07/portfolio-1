@@ -16,7 +16,7 @@ export function Hero() {
           {site.availability}
         </p>
 
-        <h1 id="hero-heading" className="max-w-[11ch] heading-display motion-safe:animate-pop-in">
+        <h1 id="hero-heading" className="max-w-[7.21em] heading-display motion-safe:animate-pop-in">
           <span className="sr-only">{site.name}, </span>
           {first}
           <span className="text-blue"> /</span>
@@ -29,7 +29,7 @@ export function Hero() {
         <p className="text-body">
           <strong className="font-bold">{site.name}.</strong> {site.heroDescription}
         </p>
-        <div className="flex flex-wrap items-center gap-x-xl gap-y-md">
+        <div id="hero-cta" className="flex flex-wrap items-center gap-x-xl gap-y-md">
           <ActionLink href="#projects" variant="primary-blue">
             See my projects
           </ActionLink>

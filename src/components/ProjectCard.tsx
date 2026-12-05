@@ -29,11 +29,14 @@ export function ProjectCard({ project, index, featured = false }: ProjectCardPro
       aria-labelledby={headingId}
       className={cn(
         'group/card flex h-full flex-col gap-lg rounded-sm p-lg',
+        // Stacked: image beside the text on tablet and desktop, a shorter image on phones.
+        'stack:max-md:gap-md stack:max-md:p-md',
+        'stack:md:grid stack:md:grid-cols-2 stack:md:grid-rows-[auto_1fr_auto_auto] stack:md:gap-x-xl',
         style.block,
         style.tone,
       )}
     >
-      <div className="overflow-hidden rounded-sm bg-overlay">
+      <div className="overflow-hidden rounded-sm bg-overlay stack:md:row-span-4 stack:md:self-start">
         <img
           src={project.image.src}
           alt={project.image.alt}
@@ -41,12 +44,15 @@ export function ProjectCard({ project, index, featured = false }: ProjectCardPro
           height={project.image.height}
           loading={index < 2 ? 'eager' : 'lazy'}
           decoding="async"
-          className="aspect-[16/10] w-full object-cover object-top transition-transform duration-(--duration-reveal) ease-out-expo group-hover/card:scale-[1.03]"
+          className="aspect-[16/10] w-full object-cover object-top transition-transform duration-(--duration-reveal) ease-out-expo group-hover/card:scale-[1.03] stack:max-md:aspect-[16/7]"
         />
       </div>
 
       <div className="flex items-baseline justify-between gap-lg border-b border-current/25 pb-md">
-        <h3 id={headingId} className={cn('heading-sub', featured && 'lg:text-[1.6rem]')}>
+        <h3
+          id={headingId}
+          className={cn('heading-sub', featured && 'lg:text-[1.6rem] stack:lg:text-sub')}
+        >
           {project.title}
         </h3>
         <span className="label tabular-nums" aria-hidden="true">

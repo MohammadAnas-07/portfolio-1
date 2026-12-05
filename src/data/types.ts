@@ -1,8 +1,8 @@
 import type { SkillIconName } from '@/components/icons/registry';
 
-export type LinkKind = 'live' | 'github';
+type LinkKind = 'live' | 'github';
 
-export interface ProjectLink {
+interface ProjectLink {
   kind: LinkKind;
   label: string;
   href: string;
@@ -25,7 +25,7 @@ export interface Project {
   };
 }
 
-export interface Skill {
+interface Skill {
   name: string;
   icon?: SkillIconName;
 }

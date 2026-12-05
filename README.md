@@ -38,12 +38,13 @@ Other scripts:
 ```
 api/github.ts               Vercel function: GitHub GraphQL -> JSON
 scripts/update-github-stats.mjs
-public/                     resume.pdf, favicon, project screenshots, og image, robots, sitemap
+public/                     resume.pdf, favicons + site.webmanifest, 404.html (static, with its
+                            own font copy in fonts/), project screenshots, og image, robots, sitemap
 src/
   data/                     All content: site.ts, projects.ts, skills.ts,
                             certifications.ts, github-fallback.json
   sections/                 One component per page section
-  components/               Header, Footer, cards, heatmap, icons
+  components/               Header, Footer, mobile contact bar, cards, heatmap, icons
   hooks/                    useDragScroll, useGithubStats, useActiveSection, useReveal
   lib/                      GitHub parsing + streaks, helpers
 ```

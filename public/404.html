@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page not found (404) | Mohammad Anas</title>
+    <meta
+      name="description"
+      content="This page does not exist. Go back to the portfolio of Mohammad Anas, AI Engineer and Backend Developer."
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#F4F4F4" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="/fonts/inter-tight-latin-wght.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style>
+      /* Same tokens as src/index.css. This page is static so it works without JavaScript. */
+      @font-face {
+        font-family: 'Inter Tight Variable';
+        font-style: normal;
+        font-display: swap;
+        font-weight: 100 900;
+        src: url(/fonts/inter-tight-latin-wght.woff2) format('woff2-variations');
+      }
+      html {
+        background: #f4f4f4;
+        color: #101010;
+        font-family: 'Inter Tight Variable', Arial, sans-serif;
+        font-weight: 500;
+        font-size: 16px;
+        letter-spacing: -0.04em;
+        line-height: 1.4;
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 1.2em;
+        padding: 3.2em 2em;
+        box-sizing: border-box;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(6rem, 4rem + 18vw, 16rem);
+        font-weight: 700;
+        line-height: 0.8em;
+        letter-spacing: -0.02em;
+      }
+      p {
+        margin: 0;
+        max-width: 32em;
+      }
+      a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6em;
+        align-self: flex-start;
+        height: 3rem;
+        padding: 0 1.2em;
+        border-radius: 0.4em;
+        background: #0038ff;
+        color: #f4f4f4;
+        font-size: 0.8rem;
+        line-height: 1.3em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: background-color 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+      }
+      a::before {
+        content: '';
+        width: 0.5em;
+        height: 0.5em;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      a:hover,
+      a:focus-visible {
+        background: #101010;
+      }
+      a:focus-visible {
+        outline: 2px solid #0038ff;
+        outline-offset: 3px;
+      }
+      @media (width < 30rem) {
+        main {
+          padding-inline: 1.25em;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        a {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>404</h1>
+      <p>This page does not exist, or it has moved.</p>
+      <a href="/">Back to home</a>
+    </main>
+  </body>
+</html>

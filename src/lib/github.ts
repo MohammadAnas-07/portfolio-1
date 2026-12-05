@@ -15,7 +15,7 @@ export interface ContributionDay {
   level: ContributionLevel;
 }
 
-export interface GithubTotals {
+interface GithubTotals {
   contributions: number;
   commits: number;
   pullRequests: number;
@@ -105,7 +105,7 @@ export function computeStreaks(days: readonly Pick<ContributionDay, 'count'>[]):
 }
 
 /** Weekday (0 = Sunday) of a YYYY-MM-DD date, in UTC. */
-export function weekdayOf(date: string): number {
+function weekdayOf(date: string): number {
   return new Date(`${date}T00:00:00Z`).getUTCDay();
 }
 

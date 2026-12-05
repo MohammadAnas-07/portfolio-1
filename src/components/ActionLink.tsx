@@ -1,4 +1,5 @@
 import type { AnchorHTMLAttributes, ReactNode } from 'react';
+import { ArrowIcon } from '@/components/icons/ArrowIcon';
 import { cn } from '@/lib/cn';
 
 type Variant = 'text' | 'primary' | 'primary-blue' | 'inverse';
@@ -17,8 +18,8 @@ const base =
   'active:scale-[0.97]';
 
 const variants: Record<Variant, string> = {
-  // Text link: no box. A small dot slides in from the left on hover/focus.
-  text: 'gap-sm py-sm',
+  // Text link: no box, at least 44x44px to tap. A small dot slides in from the left on hover/focus.
+  text: 'min-h-[2.75rem] min-w-[2.75rem] gap-sm',
   // Filled rectangle actions, 3rem tall. Hover flips to the other ink tone.
   primary: 'h-button gap-md rounded-sm bg-ink px-xl text-paper hover:bg-blue focus-visible:bg-blue',
   'primary-blue':
@@ -52,12 +53,10 @@ export function ActionLink({
       />
       <span>{children}</span>
       {external && (
-        <span
-          aria-hidden="true"
-          className="inline-block transition-transform duration-(--duration-hover) ease-out-expo group-hover/link:translate-x-xs group-hover/link:-translate-y-xs"
-        >
-          ↗
-        </span>
+        <ArrowIcon
+          direction="up-right"
+          className="transition-transform duration-(--duration-hover) ease-out-expo group-hover/link:translate-x-xs group-hover/link:-translate-y-xs"
+        />
       )}
       {external && <span className="sr-only"> (opens in a new tab)</span>}
     </a>
