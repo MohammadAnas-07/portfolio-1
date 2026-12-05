@@ -66,7 +66,7 @@ export function Technologies() {
             className={stepButton}
             onClick={() => scrollStep(-1)}
             disabled={state.atStart}
-            aria-label="Show previous skill categories"
+            aria-label="Back to previous skill categories"
           >
             <ArrowIcon direction="left" /> Back
           </button>
@@ -75,7 +75,7 @@ export function Technologies() {
             className={stepButton}
             onClick={() => scrollStep(1)}
             disabled={state.atEnd}
-            aria-label="Show more skill categories"
+            aria-label="More skill categories"
           >
             More <ArrowIcon direction="right" />
           </button>
