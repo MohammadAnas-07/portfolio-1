@@ -1,3 +1,4 @@
+import { ArrowIcon } from '@/components/icons/ArrowIcon';
 import { Section } from '@/components/Section';
 import { skillIcons } from '@/components/icons/registry';
 import { skillCategories } from '@/data/skills';
@@ -67,7 +68,7 @@ export function Technologies() {
             disabled={state.atStart}
             aria-label="Show previous skill categories"
           >
-            <span aria-hidden="true">←</span> Back
+            <ArrowIcon direction="left" /> Back
           </button>
           <button
             type="button"
@@ -76,7 +77,7 @@ export function Technologies() {
             disabled={state.atEnd}
             aria-label="Show more skill categories"
           >
-            More <span aria-hidden="true">→</span>
+            More <ArrowIcon direction="right" />
           </button>
         </div>
       )}

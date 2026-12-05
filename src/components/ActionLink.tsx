@@ -1,4 +1,5 @@
 import type { AnchorHTMLAttributes, ReactNode } from 'react';
+import { ArrowIcon } from '@/components/icons/ArrowIcon';
 import { cn } from '@/lib/cn';
 
 type Variant = 'text' | 'primary' | 'primary-blue' | 'inverse';
@@ -52,12 +53,10 @@ export function ActionLink({
       />
       <span>{children}</span>
       {external && (
-        <span
-          aria-hidden="true"
-          className="inline-block transition-transform duration-(--duration-hover) ease-out-expo group-hover/link:translate-x-xs group-hover/link:-translate-y-xs"
-        >
-          ↗
-        </span>
+        <ArrowIcon
+          direction="up-right"
+          className="transition-transform duration-(--duration-hover) ease-out-expo group-hover/link:translate-x-xs group-hover/link:-translate-y-xs"
+        />
       )}
       {external && <span className="sr-only"> (opens in a new tab)</span>}
     </a>
