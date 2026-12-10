@@ -5,15 +5,18 @@ import { projects } from '@/data/projects';
 import { cn } from '@/lib/cn';
 
 /**
- * 5 projects with no gaps: on desktop the first three share a row (2 columns
- * each of a 6-column grid) so recruiters see them early, and the last two
- * fill the next row. On tablet it is 2 columns with the last card spanning
+ * No gaps for any count: on desktop the first three share a row (2 columns
+ * each of a 6-column grid) so recruiters see them early. The rest keep rows of
+ * three when the count is a multiple of three, otherwise they go in pairs
+ * ("wide" cards). On tablet it is 2 columns with an odd last card spanning
  * both; on mobile one column. Where a whole card fits on screen, the cards
  * become one sticky stack instead (see the stack variant in index.css).
  */
+const isWide = (index: number, total: number) => index >= 3 && total % 3 !== 0;
+
 const span = (index: number, total: number) =>
   cn(
-    index < 3 ? 'lg:col-span-2' : 'lg:col-span-3',
+    isWide(index, total) ? 'lg:col-span-3' : 'lg:col-span-2',
     total % 2 === 1 && index === total - 1 && 'md:col-span-2 lg:col-span-3',
   );
 
@@ -42,7 +45,7 @@ export function Projects() {
             )}
             style={{ '--i': index } as CSSProperties}
           >
-            <ProjectCard project={project} index={index} featured={index >= 3} />
+            <ProjectCard project={project} index={index} featured={isWide(index, projects.length)} />
           </li>
         ))}
       </ul>
