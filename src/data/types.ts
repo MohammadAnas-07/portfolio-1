@@ -1,6 +1,6 @@
 import type { SkillIconName } from '@/components/icons/registry';
 
-type LinkKind = 'live' | 'github';
+type LinkKind = 'live' | 'npm' | 'github';
 
 interface ProjectLink {
   kind: LinkKind;

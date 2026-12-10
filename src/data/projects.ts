@@ -2,30 +2,30 @@ import type { Project } from './types';
 
 export const projects: Project[] = [
   {
-    id: 'eyesclose',
-    title: 'EyesClose',
+    id: 'fixitbro',
+    title: 'FixItBro',
     description:
-      "Free, no-sign-up web checklist that helps families in India close or claim a person's accounts after a death. A short questionnaire builds a personalised checklist, with printable PDF letters made on the device and help pages for harder cases.",
+      'MCP server that lets an AI coding tool debug the app you run on localhost, so you stop copying console errors, failed requests and dev server logs by hand. It also scans for leaked keys, SEO and asset problems, and fixes the safe ones with a backup and undo.',
     highlights: [
-      '33 possible steps, filtered by your answers',
-      'Three PDF letter templates, including bank and Vi',
-      'Source and check date tracked per step',
+      '17 MCP tools and a live dashboard on 127.0.0.1',
+      'Preview a fix as a diff before anything is written',
+      'Only talks to localhost and sends no telemetry',
     ],
     stack: [
-      'React + TypeScript (Vite)',
-      'Tailwind CSS v4',
-      'pdf-lib letters, made on the device',
-      'Vercel Serverless Functions',
-      'Supabase Postgres',
+      'TypeScript',
+      'Node.js 22+',
+      'Model Context Protocol',
+      'Playwright (Chromium)',
+      'React + Vite dashboard',
     ],
     links: [
-      { kind: 'live', label: 'Live Demo', href: 'https://eyesclose.vercel.app/' },
-      { kind: 'github', label: 'GitHub', href: 'https://github.com/MohammadAnas-07/EyesClose' },
+      { kind: 'npm', label: 'npm', href: 'https://www.npmjs.com/package/fixitbro' },
+      { kind: 'github', label: 'GitHub', href: 'https://github.com/MohammadAnas-07/fixitbro-mcp' },
     ],
     color: 'blue',
     image: {
-      src: '/assets/projects/eyesclose.webp',
-      alt: 'EyesClose landing page with the headline and an example checklist of accounts to close, grouped into first 7 days and weeks 2 to 4',
+      src: '/assets/projects/fixitbro.webp',
+      alt: 'FixItBro dashboard overview: health score, open issues by severity, a list of issues to fix first and live scan activity',
       width: 1200,
       height: 750,
     },
@@ -55,6 +55,35 @@ export const projects: Project[] = [
     image: {
       src: '/assets/projects/mantleai.webp',
       alt: 'MantleAI landing page: project memory in PostgreSQL feeds a context builder that switches between two models',
+      width: 1200,
+      height: 750,
+    },
+  },
+  {
+    id: 'eyesclose',
+    title: 'EyesClose',
+    description:
+      "Free, no-sign-up web checklist that helps families in India close or claim a person's accounts after a death. A short questionnaire builds a personalised checklist, with printable PDF letters made on the device and help pages for harder cases.",
+    highlights: [
+      '33 possible steps, filtered by your answers',
+      'Three PDF letter templates, including bank and Vi',
+      'Source and check date tracked per step',
+    ],
+    stack: [
+      'React + TypeScript (Vite)',
+      'Tailwind CSS v4',
+      'pdf-lib letters, made on the device',
+      'Vercel Serverless Functions',
+      'Supabase Postgres',
+    ],
+    links: [
+      { kind: 'live', label: 'Live Demo', href: 'https://eyesclose.vercel.app/' },
+      { kind: 'github', label: 'GitHub', href: 'https://github.com/MohammadAnas-07/EyesClose' },
+    ],
+    color: 'blue',
+    image: {
+      src: '/assets/projects/eyesclose.webp',
+      alt: 'EyesClose landing page with the headline and an example checklist of accounts to close, grouped into first 7 days and weeks 2 to 4',
       width: 1200,
       height: 750,
     },
