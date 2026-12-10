@@ -9,6 +9,7 @@ export const skillCategories: SkillCategory[] = [
       { name: 'RAG', icon: 'rag' },
       { name: 'Generative AI', icon: 'generativeAi' },
       { name: 'Agentic AI', icon: 'agenticAi' },
+      { name: 'MCP' },
     ],
   },
   {
