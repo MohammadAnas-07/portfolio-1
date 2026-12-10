@@ -315,13 +315,14 @@
 
 /*
   Project stack: each card sticks under the header and the next one slides
-  over it. Only where the tallest card fits on screen (tablet and desktop at
-  700px+ tall; phones at 800px+ tall, with a compact card), and never with
-  reduced motion. Elsewhere the projects stay a normal grid.
+  over it. Only with a mouse or trackpad, where the tallest card fits on
+  screen (700px+ tall at 48rem+ wide; 800px+ tall below that, with a compact
+  card), and never with reduced motion. Touch devices always get the plain
+  cards, so a phone never switches layout while its browser toolbar collapses.
 */
 @custom-variant stack {
-  @media (prefers-reduced-motion: no-preference) and (width >= 48rem) and (height >= 700px),
-    (prefers-reduced-motion: no-preference) and (width < 48rem) and (height >= 800px) {
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (width >= 48rem) and (height >= 700px),
+    (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (width < 48rem) and (height >= 800px) {
     @slot;
   }
 }

@@ -9,8 +9,9 @@ import { cn } from '@/lib/cn';
  * each of a 6-column grid) so recruiters see them early. The rest keep rows of
  * three when the count is a multiple of three, otherwise they go in pairs
  * ("wide" cards). On tablet it is 2 columns with an odd last card spanning
- * both; on mobile one column. Where a whole card fits on screen, the cards
- * become one sticky stack instead (see the stack variant in index.css).
+ * both; on mobile one column. With a mouse or trackpad, where a whole card
+ * fits on screen, the cards become one sticky stack instead (see the stack
+ * variant in index.css).
  */
 const isWide = (index: number, total: number) => index >= 3 && total % 3 !== 0;
 
