@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { ActionLink } from '@/components/ActionLink';
 import { nav, site } from '@/data/site';
 import { useActiveSection } from '@/hooks/useActiveSection';
+import { smoothScroll } from '@/lib/lenis';
 import { cn } from '@/lib/cn';
 
 const sectionIds = nav.map((item) => item.href.slice(1));
@@ -20,6 +21,7 @@ export function Header() {
     const panel = panelRef.current;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    smoothScroll.current?.stop();
     panel?.querySelector<HTMLElement>('a')?.focus();
 
     const onKey = (event: KeyboardEvent) => {
@@ -50,6 +52,7 @@ export function Header() {
     window.addEventListener('resize', onResize);
     return () => {
       document.body.style.overflow = previousOverflow;
+      smoothScroll.current?.start();
       document.removeEventListener('keydown', onKey);
       window.removeEventListener('resize', onResize);
     };
