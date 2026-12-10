@@ -46,7 +46,11 @@ export function Projects() {
             )}
             style={{ '--i': index } as CSSProperties}
           >
-            <ProjectCard project={project} index={index} featured={isWide(index, projects.length)} />
+            <ProjectCard
+              project={project}
+              index={index}
+              featured={isWide(index, projects.length)}
+            />
           </li>
         ))}
       </ul>
