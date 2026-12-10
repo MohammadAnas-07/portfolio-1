@@ -14,8 +14,6 @@ export const countUpValue = (value: number, t: number | null) =>
 
 /**
  * Counts from 0 to the value once, when the element is first 20% visible.
- * Progress is stored instead of a number, so a later value (live data after
- * the fallback) updates in place and never restarts the count.
  */
 export function useCountUp<T extends Element>(value: number, delayMs = 0) {
   const ref = useRef<T>(null);
