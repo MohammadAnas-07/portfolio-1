@@ -1,33 +1,31 @@
 import { ActionLink } from '@/components/ActionLink';
 import { ContributionHeatmap, ContributionHeatmapSkeleton } from '@/components/ContributionHeatmap';
+import { CountUp } from '@/components/CountUp';
 import { Section } from '@/components/Section';
 import { site } from '@/data/site';
 import { useGithubStats } from '@/hooks/useGithubStats';
 import { computeStreaks, formatTimestamp, type GithubStats as Stats } from '@/lib/github';
 
-const numberFormat = new Intl.NumberFormat('en-IN');
-
 /**
- * Labels are always known; values are null while loading, so the skeleton
+ * Labels are always known; values are undefined while loading, so the skeleton
  * keeps the same text and line wrapping as the loaded section.
  */
 function statsList(stats: Stats | null) {
-  const format = (n: number | undefined) => (n === undefined ? null : numberFormat.format(n));
   const days = (n: number | undefined) => (n === undefined ? null : n === 1 ? 'day' : 'days');
   const totals = stats?.totals;
   const streaks = stats ? computeStreaks(stats.days) : undefined;
   return {
     primary: [
-      { label: 'Contributions, last 12 months', value: format(totals?.contributions) },
-      { label: 'Public repositories', value: format(totals?.publicRepos) },
-      { label: 'Current streak', value: format(streaks?.current), unit: days(streaks?.current) },
-      { label: 'Longest streak', value: format(streaks?.longest), unit: days(streaks?.longest) },
+      { label: 'Contributions, last 12 months', value: totals?.contributions },
+      { label: 'Public repositories', value: totals?.publicRepos },
+      { label: 'Current streak', value: streaks?.current, unit: days(streaks?.current) },
+      { label: 'Longest streak', value: streaks?.longest, unit: days(streaks?.longest) },
     ],
     secondary: [
-      { label: 'Commits, last 12 months', value: format(totals?.commits) },
-      { label: 'Pull requests, last 12 months', value: format(totals?.pullRequests) },
-      { label: 'Stars earned', value: format(totals?.stars) },
-      { label: 'Followers', value: format(totals?.followers) },
+      { label: 'Commits, last 12 months', value: totals?.commits },
+      { label: 'Pull requests, last 12 months', value: totals?.pullRequests },
+      { label: 'Stars earned', value: totals?.stars },
+      { label: 'Followers', value: totals?.followers },
     ],
   };
 }
@@ -61,14 +59,18 @@ export function GithubStats() {
     >
       <div aria-busy={state.status === 'loading'} className="flex flex-col gap-xl">
         <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-sm bg-ink/10 lg:grid-cols-4">
-          {items.primary.map((item) => (
+          {items.primary.map((item, index) => (
             <div
               key={item.label}
               className="flex min-h-[7em] min-w-0 flex-col justify-between gap-lg bg-paper py-lg pr-lg"
             >
               <dt className="order-2 label">{item.label}</dt>
               <dd className="order-1 pb-sm heading-section tabular-nums">
-                {item.value ?? <span className={`block h-[0.8em] w-3/5 ${pulse}`} />}
+                {item.value === undefined ? (
+                  <span className={`block h-[0.8em] w-3/5 ${pulse}`} />
+                ) : (
+                  <CountUp value={item.value} delayMs={index * 100} />
+                )}
                 {item.unit && <span className="ml-sm align-baseline heading-sub">{item.unit}</span>}
               </dd>
             </div>
@@ -76,11 +78,15 @@ export function GithubStats() {
         </dl>
 
         <dl className="flex min-h-[1.3em] flex-wrap gap-x-xl gap-y-sm label">
-          {items.secondary.map((item) => (
+          {items.secondary.map((item, index) => (
             <div key={item.label} className="flex gap-sm">
               <dt>{item.label}</dt>
               <dd className="font-bold tabular-nums">
-                {item.value ?? <span className={`inline-block h-[1em] w-[2.5em] ${pulse}`} />}
+                {item.value === undefined ? (
+                  <span className={`inline-block h-[1em] w-[2.5em] ${pulse}`} />
+                ) : (
+                  <CountUp value={item.value} delayMs={index * 100} />
+                )}
               </dd>
             </div>
           ))}
