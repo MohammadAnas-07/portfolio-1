@@ -42,7 +42,13 @@ export function About() {
         </h2>
       </header>
       <div className="mx-auto flex max-w-[40em] flex-col gap-xl text-center text-body">
-        <p data-motion="words">{lead}</p>
+        {/* Screen readers get the sentence once; the word-split copy is only visual. */}
+        <p>
+          <span className="sr-only">{lead}</span>
+          <span aria-hidden="true" data-motion="words">
+            {lead}
+          </span>
+        </p>
         {rest.map((paragraph) => (
           <p key={paragraph.slice(0, 24)} data-motion="rise">
             {paragraph}
