@@ -30,10 +30,10 @@ Other scripts:
 | `npm run typecheck`    | `tsc` only                                                  |
 | `npm run lint`         | ESLint, fails on any warning                                |
 | `npm run format`       | Prettier                                                    |
-| `npm test`             | Vitest unit tests (streak calculation)                      |
+| `npm test`             | Vitest unit tests (streaks, stats parsing, count-up)        |
 | `npm run stats:update` | Refresh the GitHub fallback data (needs a token, see below) |
 
-On Windows, run `npm test` from a terminal opened in `C:\...` (capital drive letter). From a lowercase `c:\...` path, as some editors open it, Vitest loads twice and fails with `Cannot read properties of undefined (reading 'config')`.
+On Windows, tests pass when run from PowerShell opened in `C:\...` (capital drive letter). From a lowercase `c:\...` path, as some editors open it, Vitest loads twice and fails with `Cannot read properties of undefined (reading 'config')`.
 
 ## Project structure
 
