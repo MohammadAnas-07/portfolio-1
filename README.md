@@ -33,6 +33,8 @@ Other scripts:
 | `npm test`             | Vitest unit tests (streak calculation)                      |
 | `npm run stats:update` | Refresh the GitHub fallback data (needs a token, see below) |
 
+On Windows, run `npm test` from a terminal opened in `C:\...` (capital drive letter). From a lowercase `c:\...` path, as some editors open it, Vitest loads twice and fails with `Cannot read properties of undefined (reading 'config')`.
+
 ## Project structure
 
 ```
