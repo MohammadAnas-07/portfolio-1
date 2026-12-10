@@ -22,7 +22,7 @@ export const projects: Project[] = [
       { kind: 'npm', label: 'npm', href: 'https://www.npmjs.com/package/fixitbro' },
       { kind: 'github', label: 'GitHub', href: 'https://github.com/MohammadAnas-07/fixitbro-mcp' },
     ],
-    color: 'blue',
+    color: 'ink',
     image: {
       src: '/assets/projects/fixitbro.webp',
       alt: 'FixItBro dashboard overview: health score, open issues by severity, a list of issues to fix first and live scan activity',
