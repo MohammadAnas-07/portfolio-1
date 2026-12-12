@@ -53,7 +53,7 @@ export function Footer() {
         </ActionLink>
       </div>
       {/* The name is read once, in the copyright line above; both drawn versions are hidden from screen readers. */}
-      <div data-reveal className="mt-2xl flex flex-col gap-md">
+      <div data-reveal className="mt-2xl flex flex-col gap-md text-blue-on-dark">
         <NameLine text="MOHAMMAD ANAS" x={4} width={888} className="max-md:hidden" />
         <NameLine text="MOHAMMAD" x={4} width={603} className="md:hidden" />
         <NameLine text="ANAS" x={0} width={267} className="md:hidden" />
