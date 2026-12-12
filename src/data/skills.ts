@@ -11,6 +11,7 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Generative AI', icon: 'generativeAi' },
       { name: 'Agentic AI', icon: 'agenticAi' },
       { name: 'MCP', icon: 'mcp' },
+      { name: 'Embeddings & vector search', icon: 'pgvector' },
     ],
   },
   {

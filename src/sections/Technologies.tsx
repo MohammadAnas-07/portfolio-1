@@ -32,10 +32,7 @@ export function Technologies() {
           <section
             key={category.id}
             aria-labelledby={`skills-${category.id}`}
-            className={cn(
-              'flex min-w-[min(17rem,calc(100vw-5.6rem))] flex-1 flex-col gap-lg rounded-sm p-lg sm:min-w-[19rem]',
-              category.id === 'ai' ? 'bg-blue text-paper' : 'bg-white',
-            )}
+            className="flex min-w-[min(17rem,calc(100vw-5.6rem))] flex-1 flex-col gap-lg rounded-sm bg-white p-lg sm:min-w-[19rem]"
           >
             <div className="flex flex-col gap-xs">
               <div className="flex items-baseline justify-between gap-lg">
@@ -48,16 +45,13 @@ export function Technologies() {
               </div>
               <p className="text-small">{category.description}</p>
             </div>
-            <ul className="flex flex-1 flex-col">
+            <ul>
               {category.skills.map((skill) => {
                 const Icon = skillIcons[skill.icon];
                 return (
                   <li
                     key={skill.name}
-                    className={cn(
-                      'group/skill flex flex-1 items-center gap-md border-t py-md text-body',
-                      category.id === 'ai' ? 'border-paper/20' : 'border-ink/10',
-                    )}
+                    className="group/skill flex h-[3.3rem] items-center gap-md border-t border-ink/10 text-body"
                   >
                     <Icon className="size-[1.1rem] shrink-0 transition-transform duration-(--duration-hover) ease-out-expo motion-safe:pointer-fine:group-hover/skill:translate-x-xs" />
                     <span className="transition-transform duration-(--duration-hover) ease-out-expo motion-safe:pointer-fine:group-hover/skill:translate-x-xs">
