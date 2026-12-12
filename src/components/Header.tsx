@@ -98,6 +98,11 @@ export function Header() {
                 </li>
               );
             })}
+            <li>
+              <ActionLink href={site.resume} external className="ml-xl">
+                Resume (PDF)
+              </ActionLink>
+            </li>
           </ul>
         </nav>
 
