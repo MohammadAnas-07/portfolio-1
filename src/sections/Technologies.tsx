@@ -2,11 +2,13 @@ import { ArrowIcon } from '@/components/icons/ArrowIcon';
 import { Section } from '@/components/Section';
 import { skillIcons } from '@/components/icons/registry';
 import { skillCategories } from '@/data/skills';
+import { useDragCursor } from '@/hooks/useDragCursor';
 import { useDragScroll } from '@/hooks/useDragScroll';
 import { cn } from '@/lib/cn';
 
 export function Technologies() {
   const { ref, state, scrollStep } = useDragScroll<HTMLDivElement>();
+  const { bubble, active } = useDragCursor(ref);
   const stepButton =
     'inline-flex h-button items-center gap-sm label transition-opacity duration-(--duration-hover) ease-focus disabled:cursor-default disabled:opacity-60 hover:enabled:text-blue';
   return (
@@ -24,6 +26,7 @@ export function Technologies() {
         className={cn(
           '-mx-page no-scrollbar flex touch-pan-x touch-pan-y gap-lg overflow-x-auto overscroll-x-contain px-page',
           state.canScroll && (state.dragging ? 'cursor-grabbing select-none' : 'cursor-grab'),
+          active && 'cursor-none',
         )}
       >
         {skillCategories.map((category, index) => (
@@ -67,6 +70,16 @@ export function Technologies() {
             </ul>
           </section>
         ))}
+      </div>
+      <div ref={bubble} aria-hidden="true" className="pointer-events-none fixed top-0 left-0 z-50">
+        <span
+          className={cn(
+            'grid size-[5rem] place-items-center rounded-[50%] bg-ink label text-paper transition-transform duration-(--duration-hover) ease-pop',
+            active ? 'scale-100' : 'scale-0',
+          )}
+        >
+          Drag
+        </span>
       </div>
       {state.canScroll && (
         <div className="mt-sm flex justify-between">
