@@ -356,3 +356,13 @@
     filter: brightness(0.85);
   }
 }
+
+/* The odometer sizes its columns with the lh unit; without it, show the plain final number. */
+@supports not (height: 1lh) {
+  .odometer-rolling {
+    display: none;
+  }
+  .odometer-final {
+    visibility: visible;
+  }
+}

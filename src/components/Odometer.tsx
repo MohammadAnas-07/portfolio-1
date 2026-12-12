@@ -7,8 +7,8 @@ const CELL = 'h-[calc(1lh+0.4em)]';
 
 /**
  * Each digit rolls down a strip of 0-9 and lands on its final digit. The
- * invisible copy of the number keeps the old box size and baseline, and is
- * what screen readers get; the rolling columns sit on top of it.
+ * invisible copy of the number keeps the old box size and baseline; the rolling
+ * columns sit on top of it. Without the lh unit the copy is shown instead.
  */
 export function Odometer({ value, delayMs = 0 }: { value: number; delayMs?: number }) {
   const final = numberFormat.format(value);
@@ -23,10 +23,10 @@ export function Odometer({ value, delayMs = 0 }: { value: number; delayMs?: numb
   return (
     <span ref={ref} className="inline-grid tabular-nums">
       <span className="sr-only">{final}</span>
-      <span aria-hidden="true" className="invisible col-start-1 row-start-1">
+      <span aria-hidden="true" className="odometer-final invisible col-start-1 row-start-1">
         {final}
       </span>
-      <span aria-hidden="true" className="col-start-1 row-start-1 flex">
+      <span aria-hidden="true" className="odometer-rolling col-start-1 row-start-1 flex">
         {glyphs(value).map(({ char, roll }, i) =>
           roll ? (
             <span key={i} className={`block overflow-hidden ${CELL} -my-[0.2em]`}>
