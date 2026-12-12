@@ -22,7 +22,7 @@ export const projects: Project[] = [
       { kind: 'npm', label: 'npm', href: 'https://www.npmjs.com/package/fixitbro' },
       { kind: 'github', label: 'GitHub', href: 'https://github.com/MohammadAnas-07/fixitbro-mcp' },
     ],
-    color: 'ink',
+    color: 'blue',
     image: {
       src: '/assets/projects/fixitbro.webp',
       alt: 'FixItBro dashboard overview: health score, open issues by severity, a list of issues to fix first and live scan activity',
@@ -80,7 +80,7 @@ export const projects: Project[] = [
       { kind: 'live', label: 'Live Demo', href: 'https://eyesclose.vercel.app/' },
       { kind: 'github', label: 'GitHub', href: 'https://github.com/MohammadAnas-07/EyesClose' },
     ],
-    color: 'blue',
+    color: 'ink',
     image: {
       src: '/assets/projects/eyesclose.webp',
       alt: 'EyesClose landing page with the headline and an example checklist of accounts to close, grouped into first 7 days and weeks 2 to 4',
@@ -141,7 +141,7 @@ export const projects: Project[] = [
       { kind: 'live', label: 'Live Demo', href: 'https://task-flow-omega-cyan.vercel.app' },
       { kind: 'github', label: 'GitHub', href: 'https://github.com/MohammadAnas-07/Task-Flow' },
     ],
-    color: 'ink',
+    color: 'red',
     image: {
       src: '/assets/projects/task-flow.webp',
       alt: 'Task Flow dashboard: task counters for to do, in progress and done, overdue and recent activity panels, and a sidebar with projects, an AI meeting assistant and analytics',
@@ -169,7 +169,7 @@ export const projects: Project[] = [
     links: [
       { kind: 'github', label: 'GitHub', href: 'https://github.com/MohammadAnas-07/SQL-editor' },
     ],
-    color: 'red',
+    color: 'blue',
     image: {
       src: '/assets/projects/sql-editor.webp',
       alt: 'SQL-Editor query screen: a PostgreSQL script that creates and fills an employee table, with the five result rows below it',

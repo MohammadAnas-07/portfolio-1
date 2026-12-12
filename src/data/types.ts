@@ -29,12 +29,13 @@ export interface Project {
 
 interface Skill {
   name: string;
-  icon?: SkillIconName;
+  icon: SkillIconName;
 }
 
 export interface SkillCategory {
   id: string;
   title: string;
+  description: string;
   skills: Skill[];
 }
 

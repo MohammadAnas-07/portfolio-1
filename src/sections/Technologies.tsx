@@ -1,14 +1,15 @@
-import { ArrowIcon } from '@/components/icons/ArrowIcon';
 import { Section } from '@/components/Section';
 import { skillIcons } from '@/components/icons/registry';
 import { skillCategories } from '@/data/skills';
+import { useDragCursor } from '@/hooks/useDragCursor';
 import { useDragScroll } from '@/hooks/useDragScroll';
 import { cn } from '@/lib/cn';
 
 export function Technologies() {
-  const { ref, state, scrollStep } = useDragScroll<HTMLDivElement>();
-  const stepButton =
-    'inline-flex h-button items-center gap-sm label transition-opacity duration-(--duration-hover) ease-focus disabled:cursor-default disabled:opacity-60 hover:enabled:text-blue';
+  const { ref, state } = useDragScroll<HTMLDivElement>();
+  const { bubble, active } = useDragCursor(ref);
+  const total = skillCategories.length;
+  const current = Math.round(state.progress * (total - 1)) + 1;
   return (
     <Section
       id="skills"
@@ -24,34 +25,38 @@ export function Technologies() {
         className={cn(
           '-mx-page no-scrollbar flex touch-pan-x touch-pan-y gap-lg overflow-x-auto overscroll-x-contain px-page',
           state.canScroll && (state.dragging ? 'cursor-grabbing select-none' : 'cursor-grab'),
+          active && 'cursor-none',
         )}
       >
-        {skillCategories.map((category) => (
+        {skillCategories.map((category, index) => (
           <section
             key={category.id}
             aria-labelledby={`skills-${category.id}`}
-            className="flex w-[17rem] shrink-0 flex-col gap-xl rounded-sm bg-white p-lg sm:w-[19rem]"
+            className="flex min-w-[min(17rem,calc(100vw-5.6rem))] flex-1 flex-col gap-lg rounded-sm bg-white p-lg sm:min-w-[19rem]"
           >
-            <h3 id={`skills-${category.id}`} className="heading-sub">
-              {category.title}
-            </h3>
-            <ul className="flex flex-col">
+            <div className="flex flex-col gap-xs">
+              <div className="flex items-baseline justify-between gap-lg">
+                <h3 id={`skills-${category.id}`} className="heading-sub">
+                  {category.title}
+                </h3>
+                <span className="label tabular-nums" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+              </div>
+              <p className="text-small">{category.description}</p>
+            </div>
+            <ul>
               {category.skills.map((skill) => {
-                const Icon = skill.icon ? skillIcons[skill.icon] : null;
+                const Icon = skillIcons[skill.icon];
                 return (
                   <li
                     key={skill.name}
-                    className="flex items-center gap-md border-t border-ink/10 py-md text-body"
+                    className="group/skill flex h-[3.3rem] items-center gap-md border-t border-ink/10 text-body"
                   >
-                    {Icon ? (
-                      <Icon className="size-[1.1rem] shrink-0" />
-                    ) : (
-                      <span
-                        aria-hidden="true"
-                        className="mx-xs size-dot shrink-0 rounded-full bg-ink"
-                      />
-                    )}
-                    {skill.name}
+                    <Icon className="size-[1.1rem] shrink-0 transition-transform duration-(--duration-hover) ease-out-expo motion-safe:pointer-fine:group-hover/skill:translate-x-xs" />
+                    <span className="transition-transform duration-(--duration-hover) ease-out-expo motion-safe:pointer-fine:group-hover/skill:translate-x-xs">
+                      {skill.name}
+                    </span>
                   </li>
                 );
               })}
@@ -59,26 +64,27 @@ export function Technologies() {
           </section>
         ))}
       </div>
+      <div ref={bubble} aria-hidden="true" className="pointer-events-none fixed top-0 left-0 z-50">
+        <span
+          className={cn(
+            'grid size-[5rem] place-items-center rounded-[50%] bg-ink label text-paper transition-transform duration-(--duration-hover) ease-pop',
+            active ? 'scale-100' : 'scale-0',
+          )}
+        >
+          Drag
+        </span>
+      </div>
       {state.canScroll && (
-        <div className="mt-sm flex justify-between">
-          <button
-            type="button"
-            className={stepButton}
-            onClick={() => scrollStep(-1)}
-            disabled={state.atStart}
-            aria-label="Back to previous skill categories"
-          >
-            <ArrowIcon direction="left" /> Back
-          </button>
-          <button
-            type="button"
-            className={stepButton}
-            onClick={() => scrollStep(1)}
-            disabled={state.atEnd}
-            aria-label="More skill categories"
-          >
-            More <ArrowIcon direction="right" />
-          </button>
+        <div className="mt-lg flex items-center gap-lg" aria-hidden="true">
+          <div className="h-px flex-1 bg-ink/20">
+            <div
+              className="h-full origin-left bg-ink"
+              style={{ transform: `scaleX(${current / total})` }}
+            />
+          </div>
+          <span className="label tabular-nums">
+            {String(current).padStart(2, '0')} / {String(total).padStart(2, '0')}
+          </span>
         </div>
       )}
     </Section>

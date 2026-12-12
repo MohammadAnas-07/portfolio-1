@@ -232,3 +232,134 @@ export function TypescriptIcon(props: IconProps) {
     </svg>
   );
 }
+
+// Neutral line icons for skills with no official logo.
+function LineIcon({ children, ...props }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+      {...props}
+    >
+      {children}
+    </svg>
+  );
+}
+
+export const McpIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z" />
+  </LineIcon>
+);
+
+export const NodejsIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <path d="M12 2l9 5v10l-9 5-9-5V7z" />
+  </LineIcon>
+);
+
+export const FastifyIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <path d="M13 2L4 14h7l-1 8 9-12h-7z" />
+  </LineIcon>
+);
+
+export const MicroservicesIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <circle cx="5" cy="6" r="2" />
+    <circle cx="19" cy="6" r="2" />
+    <circle cx="12" cy="19" r="2" />
+    <path d="M7 6h10M6 8l5 9M18 8l-5 9" />
+  </LineIcon>
+);
+
+export const EventDrivenIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <circle cx="12" cy="12" r="2" />
+    <path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2" />
+  </LineIcon>
+);
+
+export const PgvectorIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <circle cx="6" cy="17" r="2" />
+    <circle cx="18" cy="7" r="2" />
+    <circle cx="17" cy="18" r="2" />
+    <path d="M7.5 15.5l9-7M7.9 17.3L15 18" />
+  </LineIcon>
+);
+
+export const SupabaseIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z" />
+  </LineIcon>
+);
+
+export const SqliteIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <ellipse cx="12" cy="5" rx="9" ry="3" />
+    <path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0" />
+  </LineIcon>
+);
+
+export const PrismaIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <path d="M12 2L3 19l9 3 9-3zM12 2v20" />
+  </LineIcon>
+);
+
+export const VercelIcon = (props: IconProps) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" {...props}>
+    <path d="M24 22.525H0l12-21.05z" />
+  </svg>
+);
+
+export const PlaywrightIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M10 8l6 4-6 4z" />
+  </LineIcon>
+);
+
+export const DsaIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <circle cx="12" cy="5" r="2" />
+    <circle cx="5" cy="19" r="2" />
+    <circle cx="19" cy="19" r="2" />
+    <path d="M11 6.7L6 17.3M13 6.7l5 10.6" />
+  </LineIcon>
+);
+
+export const OopsIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <path d="M21 8l-9-5-9 5v8l9 5 9-5zM3.3 7.5L12 12l8.7-4.5M12 22V12" />
+  </LineIcon>
+);
+
+export const DbmsIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <rect x="3" y="3" width="18" height="18" rx="2" />
+    <path d="M3 9h18M3 15h18M9 3v18" />
+  </LineIcon>
+);
+
+export const OsIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <rect x="5" y="5" width="14" height="14" rx="2" />
+    <rect x="9" y="9" width="6" height="6" />
+    <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" />
+  </LineIcon>
+);
+
+export const NetworkIcon = (props: IconProps) => (
+  <LineIcon {...props}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20" />
+  </LineIcon>
+);

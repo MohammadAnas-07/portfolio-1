@@ -1,6 +1,6 @@
 import { ActionLink } from '@/components/ActionLink';
 import { ContributionHeatmap, ContributionHeatmapSkeleton } from '@/components/ContributionHeatmap';
-import { CountUp } from '@/components/CountUp';
+import { Odometer } from '@/components/Odometer';
 import { Section } from '@/components/Section';
 import { site } from '@/data/site';
 import { useGithubStats } from '@/hooks/useGithubStats';
@@ -69,7 +69,7 @@ export function GithubStats() {
                 {item.value === undefined ? (
                   <span className={`block h-[0.8em] w-3/5 ${pulse}`} />
                 ) : (
-                  <CountUp value={item.value} delayMs={index * 100} />
+                  <Odometer value={item.value} delayMs={index * 100} />
                 )}
                 {item.unit && <span className="ml-sm align-baseline heading-sub">{item.unit}</span>}
               </dd>
@@ -85,7 +85,7 @@ export function GithubStats() {
                 {item.value === undefined ? (
                   <span className={`inline-block h-[1em] w-[2.5em] ${pulse}`} />
                 ) : (
-                  <CountUp value={item.value} delayMs={index * 100} />
+                  <Odometer value={item.value} delayMs={index * 100} />
                 )}
               </dd>
             </div>
