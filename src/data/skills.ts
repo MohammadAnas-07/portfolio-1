@@ -4,6 +4,7 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'ai',
     title: 'AI & LLM',
+    description: 'Models, retrieval and agent tooling',
     skills: [
       { name: 'LLMs', icon: 'llm' },
       { name: 'RAG', icon: 'rag' },
@@ -15,6 +16,7 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'backend',
     title: 'Backend',
+    description: 'APIs, services and authentication',
     skills: [
       { name: 'Node.js', icon: 'nodejs' },
       { name: 'Fastify', icon: 'fastify' },
@@ -28,6 +30,7 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'database',
     title: 'Database',
+    description: 'Relational, document and vector storage',
     skills: [
       { name: 'PostgreSQL', icon: 'postgresql' },
       { name: 'MongoDB', icon: 'mongodb' },
@@ -40,6 +43,7 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'frontend',
     title: 'Frontend',
+    description: 'Interfaces in React and TypeScript',
     skills: [
       { name: 'React', icon: 'react' },
       { name: 'TypeScript', icon: 'typescript' },
@@ -53,6 +57,7 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'devops',
     title: 'DevOps & Tools',
+    description: 'Containers, deployment and testing',
     skills: [
       { name: 'Docker', icon: 'docker' },
       { name: 'Git', icon: 'git' },
@@ -65,6 +70,7 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'cs',
     title: 'CS Fundamentals',
+    description: 'The theory behind the code',
     skills: [
       { name: 'Data Structures & Algorithms', icon: 'dsa' },
       { name: 'OOPS', icon: 'oops' },

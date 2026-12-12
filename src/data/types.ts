@@ -35,6 +35,7 @@ interface Skill {
 export interface SkillCategory {
   id: string;
   title: string;
+  description: string;
   skills: Skill[];
 }
 
