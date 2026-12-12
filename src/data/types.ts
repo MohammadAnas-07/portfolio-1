@@ -29,7 +29,7 @@ export interface Project {
 
 interface Skill {
   name: string;
-  icon?: SkillIconName;
+  icon: SkillIconName;
 }
 
 export interface SkillCategory {

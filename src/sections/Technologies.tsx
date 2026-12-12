@@ -37,20 +37,13 @@ export function Technologies() {
             </h3>
             <ul className="flex flex-col">
               {category.skills.map((skill) => {
-                const Icon = skill.icon ? skillIcons[skill.icon] : null;
+                const Icon = skillIcons[skill.icon];
                 return (
                   <li
                     key={skill.name}
                     className="flex items-center gap-md border-t border-ink/10 py-md text-body"
                   >
-                    {Icon ? (
-                      <Icon className="size-[1.1rem] shrink-0" />
-                    ) : (
-                      <span
-                        aria-hidden="true"
-                        className="mx-xs size-dot shrink-0 rounded-full bg-ink"
-                      />
-                    )}
+                    <Icon className="size-[1.1rem] shrink-0" />
                     {skill.name}
                   </li>
                 );
