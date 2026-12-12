@@ -10,6 +10,8 @@ interface DragScrollState {
   canScroll: boolean;
   atStart: boolean;
   atEnd: boolean;
+  /** Scroll position from 0 (start) to 1 (end). */
+  progress: number;
 }
 
 /**
@@ -25,8 +27,6 @@ interface DragScrollState {
 export function useDragScroll<T extends HTMLElement>(): {
   ref: RefObject<T | null>;
   state: DragScrollState;
-  /** Scrolls one item (first child width + gap) back (-1) or forward (1). */
-  scrollStep: (direction: -1 | 1) => void;
 } {
   const ref = useRef<T | null>(null);
   const [state, setState] = useState<DragScrollState>({
@@ -34,6 +34,7 @@ export function useDragScroll<T extends HTMLElement>(): {
     canScroll: false,
     atStart: true,
     atEnd: false,
+    progress: 0,
   });
 
   const updateEdges = useCallback(() => {
@@ -46,10 +47,12 @@ export function useDragScroll<T extends HTMLElement>(): {
         canScroll: max > 1,
         atStart: el.scrollLeft <= 1,
         atEnd: el.scrollLeft >= max - 1,
+        progress: max > 1 ? Math.min(1, Math.max(0, el.scrollLeft / max)) : 0,
       };
       return next.canScroll === prev.canScroll &&
         next.atStart === prev.atStart &&
-        next.atEnd === prev.atEnd
+        next.atEnd === prev.atEnd &&
+        next.progress === prev.progress
         ? prev
         : next;
     });
@@ -194,15 +197,5 @@ export function useDragScroll<T extends HTMLElement>(): {
     };
   }, [updateEdges]);
 
-  const scrollStep = useCallback((direction: -1 | 1) => {
-    const el = ref.current;
-    if (!el) return;
-    const first = el.firstElementChild as HTMLElement | null;
-    const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
-    const step = first ? first.offsetWidth + gap : el.clientWidth * 0.8;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollBy({ left: direction * step, behavior: reduced ? 'auto' : 'smooth' });
-  }, []);
-
-  return { ref, state, scrollStep };
+  return { ref, state };
 }

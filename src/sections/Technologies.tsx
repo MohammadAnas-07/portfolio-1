@@ -1,4 +1,3 @@
-import { ArrowIcon } from '@/components/icons/ArrowIcon';
 import { Section } from '@/components/Section';
 import { skillIcons } from '@/components/icons/registry';
 import { skillCategories } from '@/data/skills';
@@ -7,10 +6,10 @@ import { useDragScroll } from '@/hooks/useDragScroll';
 import { cn } from '@/lib/cn';
 
 export function Technologies() {
-  const { ref, state, scrollStep } = useDragScroll<HTMLDivElement>();
+  const { ref, state } = useDragScroll<HTMLDivElement>();
   const { bubble, active } = useDragCursor(ref);
-  const stepButton =
-    'inline-flex h-button items-center gap-sm label transition-opacity duration-(--duration-hover) ease-focus disabled:cursor-default disabled:opacity-60 hover:enabled:text-blue';
+  const total = skillCategories.length;
+  const current = Math.round(state.progress * (total - 1)) + 1;
   return (
     <Section
       id="skills"
@@ -82,25 +81,16 @@ export function Technologies() {
         </span>
       </div>
       {state.canScroll && (
-        <div className="mt-sm flex justify-between">
-          <button
-            type="button"
-            className={stepButton}
-            onClick={() => scrollStep(-1)}
-            disabled={state.atStart}
-            aria-label="Back to previous skill categories"
-          >
-            <ArrowIcon direction="left" /> Back
-          </button>
-          <button
-            type="button"
-            className={stepButton}
-            onClick={() => scrollStep(1)}
-            disabled={state.atEnd}
-            aria-label="More skill categories"
-          >
-            More <ArrowIcon direction="right" />
-          </button>
+        <div className="mt-lg flex items-center gap-lg" aria-hidden="true">
+          <div className="h-px flex-1 bg-ink/20">
+            <div
+              className="h-full origin-left bg-ink"
+              style={{ transform: `scaleX(${current / total})` }}
+            />
+          </div>
+          <span className="label tabular-nums">
+            {String(current).padStart(2, '0')} / {String(total).padStart(2, '0')}
+          </span>
         </div>
       )}
     </Section>
