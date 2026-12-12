@@ -7,6 +7,7 @@ export const site = {
   url: 'https://mohammad-anas.vercel.app',
   resume: '/resume.pdf',
   email: 'ansarianas53665@gmail.com',
+  location: 'New Delhi, India',
   githubUser: 'MohammadAnas-07',
   heroDescription:
     'I build LLM tools in Python, with retrieval (RAG) over code and database schemas, and the backends under them: REST APIs, JWT authentication, PostgreSQL and Docker.',

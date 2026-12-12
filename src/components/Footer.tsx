@@ -1,47 +1,63 @@
 import { ActionLink } from '@/components/ActionLink';
-import { nav, site, socials } from '@/data/site';
+import { ArrowIcon } from '@/components/icons/ArrowIcon';
+import { site, socials } from '@/data/site';
+import { cn } from '@/lib/cn';
+
+interface NameLineProps {
+  text: string;
+  /** Ink bounds of the text at 100px Inter Tight Bold with -0.02em tracking, so it fills the box edge to edge. */
+  x: number;
+  width: number;
+  className?: string;
+}
+
+// The viewBox is 80 tall (line-height 0.8em at font-size 100); the caps sit centered in it.
+function NameLine({ text, x, width, className }: NameLineProps) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox={`${x} 0 ${width} 80`}
+      className={cn('block w-full', className)}
+    >
+      <text y="77" fill="currentColor" className="heading-display" style={{ fontSize: 100 }}>
+        {text}
+      </text>
+    </svg>
+  );
+}
 
 export function Footer() {
   return (
     <footer className="on-dark bg-ink page-x pb-xl text-paper max-md:pb-[calc(var(--spacing-xl)+var(--spacing-button)+env(safe-area-inset-bottom))]">
-      <div className="grid gap-2xl border-t border-divider pt-2xl md:grid-cols-3">
-        <nav aria-label="Footer">
-          <h2 className="mb-md label opacity-80">Navigate</h2>
-          <ul className="flex flex-col">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <ActionLink href={item.href}>{item.label}</ActionLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="flex flex-col items-start">
-          <h2 className="mb-md label opacity-80">Contact</h2>
-          <ActionLink href={`mailto:${site.email}`} className="normal-case">
-            {site.email}
-          </ActionLink>
-          <ActionLink href={site.resume} target="_blank" rel="noopener">
-            Resume (PDF)
-          </ActionLink>
-        </div>
-        <div>
-          <h2 className="mb-md label opacity-80">Elsewhere</h2>
-          <ul className="flex flex-col">
-            {socials
-              .filter((social) => !social.href.startsWith('mailto:'))
-              .map((social) => (
-                <li key={social.label}>
-                  <ActionLink href={social.href} external>
-                    {social.label}
-                  </ActionLink>
-                </li>
-              ))}
-          </ul>
-        </div>
+      <div className="flex flex-col gap-lg border-t border-divider pt-xl md:grid md:grid-flow-col md:grid-cols-2 md:grid-rows-2 md:items-center lg:flex lg:flex-row lg:flex-wrap lg:justify-between lg:gap-x-xl">
+        <p className="label">
+          © {new Date().getFullYear()} {site.name}
+        </p>
+        <p className="label">{site.location}</p>
+        <ul className="flex flex-wrap gap-x-xl md:justify-self-end">
+          {socials.map((social) => (
+            <li key={social.label}>
+              <ActionLink
+                href={social.href}
+                external={!social.href.startsWith('mailto:')}
+                className={social.label === 'Email' ? 'normal-case' : undefined}
+              >
+                {social.label === 'Email' ? site.email : social.label}
+              </ActionLink>
+            </li>
+          ))}
+        </ul>
+        <ActionLink href="#top" className="md:justify-self-end">
+          Back to top
+          <ArrowIcon direction="up" className="ml-sm" />
+        </ActionLink>
       </div>
-      <p className="mt-2xl label">
-        © {new Date().getFullYear()} {site.name}
-      </p>
+      {/* The name is read once, in the copyright line above; both drawn versions are hidden from screen readers. */}
+      <div className="mt-2xl flex flex-col gap-md text-blue-on-dark">
+        <NameLine text="MOHAMMAD ANAS" x={4} width={888} className="max-md:hidden" />
+        <NameLine text="MOHAMMAD" x={4} width={603} className="md:hidden" />
+        <NameLine text="ANAS" x={0} width={267} className="md:hidden" />
+      </div>
     </footer>
   );
 }

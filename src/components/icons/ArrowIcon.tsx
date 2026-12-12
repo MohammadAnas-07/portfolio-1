@@ -3,6 +3,7 @@ import { cn } from '@/lib/cn';
 const rotation = {
   right: '',
   left: 'rotate-180',
+  up: '-rotate-90',
   'up-right': '-rotate-45',
 } as const;
 

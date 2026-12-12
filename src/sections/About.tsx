@@ -3,7 +3,7 @@ import { site } from '@/data/site';
 
 const AboutMotion = lazy(() => import('./AboutMotion').then((m) => ({ default: m.AboutMotion })));
 
-const facts = ['New Delhi, India', 'B.Tech CSE, Jamia Hamdard'];
+const facts = [site.location, 'B.Tech CSE, Jamia Hamdard'];
 
 export function About() {
   const scope = useRef<HTMLElement>(null);
