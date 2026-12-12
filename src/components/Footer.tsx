@@ -29,12 +29,12 @@ function NameLine({ text, x, width, className }: NameLineProps) {
 export function Footer() {
   return (
     <footer className="on-dark bg-ink page-x pb-xl text-paper max-md:pb-[calc(var(--spacing-xl)+var(--spacing-button)+env(safe-area-inset-bottom))]">
-      <div className="flex flex-col gap-lg border-t border-divider pt-xl md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-x-xl">
+      <div className="flex flex-col gap-lg border-t border-divider pt-xl md:grid md:grid-flow-col md:grid-cols-2 md:grid-rows-2 md:items-center lg:flex lg:flex-row lg:flex-wrap lg:justify-between lg:gap-x-xl">
         <p className="label">
           © {new Date().getFullYear()} {site.name}
         </p>
         <p className="label">{site.location}</p>
-        <ul className="flex flex-wrap gap-x-xl">
+        <ul className="flex flex-wrap gap-x-xl md:justify-self-end">
           {socials.map((social) => (
             <li key={social.label}>
               <ActionLink
@@ -47,7 +47,7 @@ export function Footer() {
             </li>
           ))}
         </ul>
-        <ActionLink href="#top">
+        <ActionLink href="#top" className="md:justify-self-end">
           Back to top
           <ArrowIcon direction="up" className="ml-sm" />
         </ActionLink>
